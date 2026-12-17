@@ -264,5 +264,139 @@ updateDownloadCount();
 setInterval(updateDownloadCount, 300000);
 </script>
 
+<style>
+#bill-consent {
+  position:fixed;
+  bottom:20px;
+  left:20px;
+  right:20px;
+  max-width:480px;
+  margin:auto;
+  padding:22px;
+  background:#1a2116;
+  color:#e8ebd9;
+  border:1px solid #79865b;
+  border-radius:8px;
+  box-shadow:0 10px 40px #0009;
+  z-index:9999;
+}
+#bill-consent[hidden] {
+  display:none;
+}
+#bill-consent h3 {
+  color:#e8ce88;
+}
+#bill-consent button {
+  cursor:pointer;
+  font:inherit;
+  font-weight:700;
+}
+</style>
+
+<div id="bill-consent" hidden>
+  <h3>Настройки конфиденциальности</h3>
+  <p>Мы используем Google Analytics для
+  статистики посещений сайта. При согласии
+  данные о посещениях передаются Google.
+  Вы можете отказаться без ограничений
+  доступа к сайту и скачиванию программы.</p>
+
+  <button class="btn" id="bill-accept">
+    Принять
+  </button>
+
+  <button class="btn secondary" id="bill-reject">
+    Отклонить
+  </button>
+</div>
+
+<script>
+(function() {
+  const id = 'G-MZBLPR70KL';
+  const key = 'bill_analytics_consent';
+  const banner = document.getElementById('bill-consent');
+  let started = false;
+
+  function startAnalytics() {
+    window['ga-disable-' + id] = false;
+    if (started) return;
+    started = true;
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function() {
+      window.dataLayer.push(arguments);
+    };
+
+    gtag('js', new Date());
+    gtag('config', id, {
+      allow_google_signals: false,
+      allow_ad_personalization_signals: false
+    });
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src =
+      'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.appendChild(script);
+  }
+
+  function saveConsent(value) {
+    try {
+      localStorage.setItem(key, value);
+    } catch (e) {}
+  }
+
+  function rejectAnalytics() {
+    window['ga-disable-' + id] = true;
+
+    document.cookie.split(';').forEach(function(cookie) {
+      const name = cookie.split('=')[0].trim();
+      if (name === '_ga' || name.startsWith('_ga_')) {
+        document.cookie = name +
+          '=; Max-Age=0; path=/';
+        document.cookie = name +
+          '=; Max-Age=0; path=/; domain=' +
+          location.hostname;
+      }
+    });
+  }
+
+  document.getElementById('bill-accept').onclick = function() {
+    saveConsent('accepted');
+    banner.hidden = true;
+    startAnalytics();
+  };
+
+  document.getElementById('bill-reject').onclick = function() {
+    saveConsent('rejected');
+    rejectAnalytics();
+    banner.hidden = true;
+    if (started) location.reload();
+  };
+
+  const settings = document.createElement('button');
+  settings.className = 'btn secondary';
+  settings.textContent = 'Настройки конфиденциальности';
+  settings.style.cursor = 'pointer';
+  settings.onclick = function() {
+    banner.hidden = false;
+  };
+
+  document.querySelector('footer').appendChild(settings);
+
+  let consent = null;
+  try {
+    consent = localStorage.getItem(key);
+  } catch (e) {}
+
+  if (consent === 'accepted') {
+    startAnalytics();
+  } else {
+    rejectAnalytics();
+    banner.hidden = consent === 'rejected';
+  }
+})();
+</script>
+
 </body>
 </html>
