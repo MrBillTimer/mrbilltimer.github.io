@@ -206,5 +206,63 @@ header,main,footer{padding:18px}
 © 2026 BILL TIMER · Мистер Билл
 </footer>
 
+<script>
+const counter = document.createElement('div');
+
+counter.style.cssText = `
+background:linear-gradient(145deg,#283522,#1a2116);
+border:1px solid #79865b;
+border-radius:5px;
+padding:18px;
+margin:20px 0;
+text-align:center;
+max-width:320px;
+`;
+
+counter.innerHTML = `
+<div style="color:#b4c58a;font-size:13px;letter-spacing:2px;">
+СКАЧИВАНИЙ ВЕРСИИ 2.0.0
+</div>
+<div id="bill-download-count"
+style="font-size:48px;font-weight:900;color:#e8ce88;"
+aria-live="polite">—</div>
+<div style="color:#c4cbb6;font-size:13px;">
+Статистика GitHub
+</div>
+`;
+
+document.querySelector('.hero > div').appendChild(counter);
+
+async function updateDownloadCount() {
+  const display = document.getElementById('bill-download-count');
+
+  try {
+    const response = await fetch(
+      'https://api.github.com/repos/MrBillTimer/mrbilltimer.github.io/releases/tags/v2.0.0'
+    );
+
+    if (!response.ok) throw new Error('GitHub API');
+
+    const release = await response.json();
+
+    const installer = release.assets.find(
+      file => file.name === 'BILL_TIMER_Setup_2.0.0.exe'
+    );
+
+    if (!installer) throw new Error('Installer not found');
+
+    display.textContent =
+      installer.download_count.toLocaleString('ru-RU');
+
+  } catch (error) {
+    display.textContent = '—';
+    display.title = 'Статистика временно недоступна';
+  }
+}
+
+updateDownloadCount();
+setInterval(updateDownloadCount, 300000);
+</script>
+
 </body>
 </html>
