@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "channel": "pro-test-banner",
+  "enabled": true,
+  "title": "Мистер Билл — YouTube",
+  "description": "Подписывайся на канал! Стримы, танки и общение.",
+  "url": "https://www.youtube.com/@MrBill1",
+  "image": null,
+  "signature": "zzEWuIHLGrvAp8uYA/0jH5Xzsdxh6hBcie8a3uZgpLkwlzdmADS1WFRMRWapSR7aIbcEUAlGfinAM6k3kthkCA=="
+}
