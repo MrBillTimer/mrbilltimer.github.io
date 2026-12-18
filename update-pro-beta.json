@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-test",
-  "version": "2.2.0-beta.17",
-  "size": 131271354,
-  "sha256": "2a9aa646ba52f597fd4c1e90737cb5b9a7dd97ff74bcf32e65bf5a1b2d135368",
-  "notes": "BILL TIMER PRO 2.2.0-beta.17",
-  "signature": "W3oVpInb0lcK4ciN67f9Tb9zqn6GvglAGkpb+EqRV1Ut4N1YrFbZHgoKfkbIRgC29DJLJEd+bF7k4Y4DVO6SBw=="
+  "version": "2.2.0-beta.18.1",
+  "size": 131286932,
+  "sha256": "630ab209656ddcb49c0b6910526e424e69af2bd6ecf0ebe0b7c81a12db660bd3",
+  "notes": "BILL TIMER PRO 2.2.0-beta.18.1",
+  "signature": "HfJOAyyv9PyJYyfAYt4XnTR3roTJvaLtkqKE/I2aZqvy84YexROGQF0h6ZiX+sXJZNzV/3tlRyf6eeSfl0SPDA=="
 }
