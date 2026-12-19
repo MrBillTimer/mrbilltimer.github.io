@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.2.0",
-  "size": 133388789,
-  "sha256": "18251d7978414bc663b34f965a5f99166f1632cacc89f6607b63318402285fa4",
-  "notes": "BILL TIMER PRO 2.2.0",
-  "signature": "Yg1/MIr612EdizaOhu/aybWXBqiBD4q08Tn1DeBVTNEnU/jJZKf9eAOYdXobBw6OQ/NawyrsLnx1icM2FIm2DA=="
+  "version": "2.2.1",
+  "size": 133384811,
+  "sha256": "76b969d2537c9588890141c9d5dcacb87b09cc54c757b066ef128de5dbb8878e",
+  "notes": "BILL TIMER PRO 2.2.1 — Full HD и 2К (2560 × 1440) в конструкторе OBS. Ссылки виджетов не меняются.",
+  "signature": "1do51RwVZ1YAeWcp46nkt5rf33DaQ2OXnHXC6dD8NcgSFTcTP+m+bdc5ptZgnwQXjKnQAo/1FKwA8Rg3mQvXAQ=="
 }
