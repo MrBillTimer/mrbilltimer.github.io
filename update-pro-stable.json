@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.2.1",
-  "size": 133384811,
-  "sha256": "76b969d2537c9588890141c9d5dcacb87b09cc54c757b066ef128de5dbb8878e",
-  "notes": "BILL TIMER PRO 2.2.1 — Full HD и 2К (2560 × 1440) в конструкторе OBS. Ссылки виджетов не меняются.",
-  "signature": "1do51RwVZ1YAeWcp46nkt5rf33DaQ2OXnHXC6dD8NcgSFTcTP+m+bdc5ptZgnwQXjKnQAo/1FKwA8Rg3mQvXAQ=="
+  "version": "2.3.1",
+  "size": 139986094,
+  "sha256": "908791500a67a9a533b9b1c20185fbe2dc5fb1652d90eb44e8e64fef53daae7b",
+  "notes": "BILL TIMER PRO 2.3.1 — общий таймер для сундуков и рулетки, четыре темы, настройка сундуков, секторов и цены за минуты. Единая сцена оповещений OBS и обновлённые разделы программы.",
+  "signature": "oNIFKgfgn2lgCyAn2BeoYncye5xneLdxn5MEWNjJNe6RSwqsqJQd+38Tu0hsz7GpDQKJf5/ybQX2Oys0jzi2DA=="
 }
