@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.3.1",
-  "size": 139986094,
-  "sha256": "908791500a67a9a533b9b1c20185fbe2dc5fb1652d90eb44e8e64fef53daae7b",
-  "notes": "BILL TIMER PRO 2.3.1 — общий таймер для сундуков и рулетки, четыре темы, настройка сундуков, секторов и цены за минуты. Единая сцена оповещений OBS и обновлённые разделы программы.",
-  "signature": "oNIFKgfgn2lgCyAn2BeoYncye5xneLdxn5MEWNjJNe6RSwqsqJQd+38Tu0hsz7GpDQKJf5/ybQX2Oys0jzi2DA=="
+  "version": "2.3.2",
+  "size": 139992431,
+  "sha256": "857048000c9d1edcac4dc233b9757eb1d3244336cb4f10ce704e61c7927106af",
+  "notes": "BILL TIMER PRO 2.3.2 — в конструкторе появился слой «Стрим идёт». Быстрое оформление применяется к выбранному слою. Для обоих таймеров доступны темы из раздела «Оформление».",
+  "signature": "eKi0T+RjJevgj8HwclDz4VEF6h9Vgd0s/2xnYYNYucl1DJuZlpprUpd/xuC4q7BbSeBsVVB2Ky6Gr+2hSSGTAw=="
 }
