@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.3.2",
-  "size": 139992431,
-  "sha256": "857048000c9d1edcac4dc233b9757eb1d3244336cb4f10ce704e61c7927106af",
-  "notes": "BILL TIMER PRO 2.3.2 — в конструкторе появился слой «Стрим идёт». Быстрое оформление применяется к выбранному слою. Для обоих таймеров доступны темы из раздела «Оформление».",
-  "signature": "eKi0T+RjJevgj8HwclDz4VEF6h9Vgd0s/2xnYYNYucl1DJuZlpprUpd/xuC4q7BbSeBsVVB2Ky6Gr+2hSSGTAw=="
+  "version": "2.3.3",
+  "size": 143850244,
+  "sha256": "7421e9625d83cb8c8da272d310a54a3f623d5fc315b3d1b3a511088a93f54a89",
+  "notes": "BILL TIMER PRO 2.3.3 — новая аниме-тема SAKURA с таймерами, тремя сундуками, рулеткой и лисёнком в оповещениях. Выберите SAKURA в разделе «Оформление» или для отдельного слоя в конструкторе виджетов. Текущая тема сохранится.",
+  "signature": "6KvO8uU7LFyJagv9hIg+HkXUiH3CalpDLeFnXbp3EzBLutWCsWBf4K1wvLKGYk5PuvuW5X6aS4ZcDj96T/arAA=="
 }
