@@ -296,7 +296,7 @@ window.themeDemo(1);tick();setInterval(tick,250);
 <article><b>02</b><h3>Подключи донаты</h3><p>В разделе «Подключение» выбери Trula или DonationAlerts и следуй подсказкам сервиса.</p></article>
 <article><b>03</b><h3>Добавь виджет в OBS</h3><p>Скопируй ссылку из конструктора в источник «Браузер». Задай размер сцены и проверь тестовый донат.</p></article>
 </div></section>
-<section id="download"><div><div class="eyebrow">Скачать</div><h2>BILL TIMER PRO 2.3.2</h2><p>Windows 10 и 11 x64 &nbsp;·&nbsp; 133,51 МБ &nbsp;·&nbsp; Бесплатно</p><div class="bar"><a class="btn" href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/download/pro-stable-v2.3.2/BILL_TIMER_PRO_Setup_2.3.2.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><a href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/tag/pro-stable-v2.3.2" target="_blank" rel="noopener noreferrer">Релиз на GitHub</a></div><div id="count" hidden><strong id="downloads"></strong> скачиваний версии 2.3.2 на GitHub</div></div>
+<section id="download"><div><div class="eyebrow">Скачать</div><h2>BILL TIMER PRO 2.3.2</h2><p>Windows 10 и 11 x64 &nbsp;·&nbsp; 133,51 МБ &nbsp;·&nbsp; Бесплатно</p><div class="bar"><a class="btn" href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/download/pro-stable-v2.3.2/BILL_TIMER_PRO_Setup_2.3.2.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><a href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/tag/pro-stable-v2.3.2" target="_blank" rel="noopener noreferrer">Релиз на GitHub</a></div><div id="count" hidden title="Все установщики BILL TIMER и BILL TIMER PRO на GitHub, включая бета-версии"><strong id="downloads"></strong> <span id="downloadLabel"></span></div></div>
 <div><details open><summary>Почему Windows показывает предупреждение?</summary><p>Установщик пока без цифровой подписи. Загружай его только с официальной страницы проекта. Проверь файл средствами защиты Windows.</p></details>
 <details><summary>Нужна ли подписка?</summary><p>Программа бесплатная. Автора можно поддержать по желанию.</p></details>
 <details><summary>Где хранится история донатов?</summary><p>Локально на твоём компьютере.</p></details>
@@ -326,24 +326,57 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
 })();
 </script>
 <script>
-async function countRelease(tag,name){
- const response=await fetch('https://api.github.com/repos/MrBillTimer/mrbilltimer.github.io/releases/tags/'+tag);
- if(!response.ok)throw Error('GitHub');
- const file=(await response.json()).assets.find(item=>item.name===name);
- if(!Number.isSafeInteger(file?.download_count))throw Error('Counter');
- return file.download_count;
-}
-async function updateDownloadCount(){
- try{
-  const total=await countRelease('pro-stable-v2.3.2','BILL_TIMER_PRO_Setup_2.3.2.exe');
-  const word=({one:'скачивание',few:'скачивания',many:'скачиваний'})[new Intl.PluralRules('ru').select(total)];
+(() => {
+ const counter=document.getElementById('count');
+ const refreshMs=300000;
+ const cacheKey='billTimer.allInstallerDownloads.v1';
+ const installer=/^bill[_. -]*timer.*setup.*\.exe$/i;
+ const plural=new Intl.PluralRules('ru');
+ const words={one:'скачивание',few:'скачивания',many:'скачиваний'};
+ function show(total){
   document.getElementById('downloads').textContent=total.toLocaleString('ru-RU');
-  document.getElementById('count').lastChild.textContent=' '+word+' версии 2.3.2 на GitHub';
-  document.getElementById('count').hidden=false;
- }catch{}
-}
-updateDownloadCount();
-setInterval(()=>{if(!document.hidden)updateDownloadCount()},300000);
+  document.getElementById('downloadLabel').textContent=words[plural.select(total)]+' за всё время';
+  counter.hidden=false;
+ }
+ async function countAllDownloads(){
+  const seen=new Set();
+  let total=0;
+  for(let page=1;;page++){
+   const response=await fetch('https://api.github.com/repos/MrBillTimer/mrbilltimer.github.io/releases?per_page=100&page='+page,{credentials:'omit'});
+   if(!response.ok)throw Error('GitHub');
+   const releases=await response.json();
+   if(!Array.isArray(releases))throw Error('Releases');
+   for(const release of releases){
+    if(release.draft)continue;
+    for(const asset of release.assets){
+     if(!installer.test(asset.name)||seen.has(asset.id))continue;
+     if(!Number.isSafeInteger(asset.id)||!Number.isSafeInteger(asset.download_count)||asset.download_count<0)throw Error('Counter');
+     seen.add(asset.id);
+     total+=asset.download_count;
+    }
+   }
+   if(releases.length<100)break;
+  }
+  if(!seen.size)throw Error('No installers');
+  return total;
+ }
+ async function updateDownloadCount(){
+  try{
+   const cached=JSON.parse(sessionStorage.getItem(cacheKey));
+   if(Number.isSafeInteger(cached?.total)&&cached.total>=0){
+    show(cached.total);
+    if(Date.now()-cached.time<refreshMs)return;
+   }
+  }catch{}
+  try{
+   const total=await countAllDownloads();
+   show(total);
+   sessionStorage.setItem(cacheKey,JSON.stringify({total,time:Date.now()}));
+  }catch{} // При сбое сохраняем последнее полное значение.
+ }
+ updateDownloadCount();
+ setInterval(()=>{if(!document.hidden)updateDownloadCount()},refreshMs);
+})();
 </script>
 <div id="bill-consent" hidden>
   <h3>Настройки конфиденциальности</h3>
