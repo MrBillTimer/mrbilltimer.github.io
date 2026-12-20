@@ -200,12 +200,66 @@ footer .btn.secondary:hover{color:#ffac59}
  #bill-consent p{font-size:13px;line-height:1.4}
  #bill-consent .btn{padding:9px 13px;margin-top:10px;font-size:13px}
 }
+
+/* SAKURA preview on the existing OBS demo and in the screenshot gallery. */
+#nav .sakura-link{display:flex;align-items:center;gap:.45em;color:#ffb4d7;font-weight:700}
+#nav .sakura-link:hover{color:#ffe5f1}
+.chooser .sakura-choice{grid-column:1/-1;color:#ffbfdd;background:linear-gradient(108deg,#2c1a2e,#1b141d);border-color:#63384f}
+.sakura-choice:before{display:none}
+.sakura-choice small{font-weight:400;margin-left:auto;font-size:.875rem;letter-spacing:0;color:#e8c7d9}
+.chooser .sakura-choice:is(:hover,[aria-pressed=true]){background:linear-gradient(100deg,#512742,#261b3b);border-color:#ffadd4}
+#themes #widgetDemo[data-themeid="4"]{--w:#ffadd4;--wf:Inter,"Segoe UI",sans-serif;--ws:27.5%}
+#widgetDemo[data-themeid="4"] .wd-clock{clip-path:none;border-radius:12px;background:linear-gradient(120deg,#30244c,#141028 52%,#282044)}
+#widgetDemo[data-themeid="4"] .wd-lid{transform-origin:40.43% 50.2%}
+#widgetDemo[data-themeid="4"] .wd-clock:after{border-image-width:36px}
+#widgetDemo[data-themeid="4"] .wd-time{font-size:clamp(2rem,4.9vw,3.8rem)}
+#sakura{position:relative;isolation:isolate;padding-block:clamp(40px,5vw,68px)}
+#sakura:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 38% 50%,#442242a8,transparent 71%);pointer-events:none}
+#sakura .eyebrow{color:#ffb4d7;margin-bottom:12px}
+#sakura .eyebrow:before{background:#ff96c6}
+#sakura h2{color:#fff4fb;margin:0 0 14px}
+#sakura h2 span{color:#ffacd0}
+#sakura .sk-intro{max-width:73ch;color:#e2d0db;margin-bottom:28px}
+.sk-gallery{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(245px,1fr);gap:clamp(16px,2.2vw,34px);align-items:center}
+.sk-shot{width:100%;position:relative;cursor:zoom-in;display:grid;overflow:hidden;border:1px solid #995a84;border-radius:14px;background:radial-gradient(ellipse,#39234c,#120e23);box-shadow:0 14px 36px #0904085c;aspect-ratio:16/9}
+.sk-shot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain}
+.sk-zoom{position:absolute;bottom:12px;right:12px;border:1px solid #ffc7ed73;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#160e24dc;color:white}
+.sk-shot:hover .sk-zoom{background:#59304f}
+.sk-options{display:grid;gap:10px}
+.sk-options button{display:flex;align-items:center;gap:14px;padding:10px;border:1px solid #50313e;background:#21161d;border-radius:10px;text-align:left;color:#ffe9f3;font-weight:700;line-height:1.35;min-width:0}
+.sk-options img{display:block;width:33%;aspect-ratio:16/9;object-fit:cover;border-radius:5px}
+.sk-options button:hover{border-color:#af6988}
+.sk-options [aria-pressed=true]{border-color:#f4a1c6;background:linear-gradient(96deg,#46243c,#29182a);color:#ffc0da}
+.sk-foot{margin-top:20px;display:flex;align-items:center;gap:16px 27px;flex-wrap:wrap}
+.sk-foot p{font-size:.94rem;color:#d9bdcf}
+.sk-test{display:inline-flex;gap:10px;justify-content:center;align-items:center;background:#ffb4d7;border-radius:9px;color:#271126;font-weight:700;padding:11px 20px}
+.sk-test:hover{background:#ffd1e6;color:#241526}
+#sakura-dialog{width:min(95vw,1920px);background:#130d1c;border-color:#a86792}
+#sakura-dialog .controls{font-size:1rem}
+#sakura-dialog button{color:#ffb8d5;padding:4px}
+#sakura-dialog .sk-pan{max-height:calc(94svh - 68px);overflow:auto;overscroll-behavior:contain}
+#sk-full{display:block;width:auto;height:auto;max-height:calc(94svh - 68px);max-width:100%;margin:auto;cursor:zoom-in}
+#sk-full.sk-large{max-width:none;max-height:none;cursor:zoom-out}
+@media(min-width:761px) and (max-width:980px){nav{gap:14px;font-size:13px}}
+@media(max-width:980px){
+ .sk-gallery{grid-template-columns:minmax(0,1.9fr) minmax(215px,1fr)}
+ .sk-options{gap:7px}.sk-options button{gap:9px;font-size:.92rem;padding:7px}
+}
+@media(max-width:760px){
+ .sk-gallery{grid-template-columns:1fr}
+ .sk-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .sk-options button{font-size:.9rem;min-height:48px;display:grid;grid-template-columns:1fr;text-align:center;padding:9px 5px}
+ .sk-options img{display:none}.sk-foot{margin-top:18px;gap:12px}
+ #sakura .sk-intro{margin-bottom:20px}
+ .sk-zoom{width:32px;height:32px;right:6px;bottom:6px}
+ #sakura-dialog .controls{font-size:.9rem;padding:8px;gap:8px}
+}
 </style></head>
 <body id="top">
 <header><div class="top">
 <a class="brand" href="#top"><svg viewBox="0 0 28 31" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="17" r="11.5"/><path d="M14 10v7l5 3M10 1.8h8M14 2v3M22 4l3 3"/></svg>BILL TIMER PRO</a>
 <button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#ffac59" stroke-width="2"><path d="M1 4h24M1 11h24M1 18h24"/></svg></button>
-<nav id="nav"><a href="#features">Возможности</a><a href="#themes">Оформление</a><a href="#setup">Настройка</a><a href="#support">Поддержка</a></nav>
+<nav id="nav"><a href="#features">Возможности</a><a href="#themes">Оформление</a><a href="#sakura" class="sakura-link"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(72)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(144)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(216)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(288)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><circle r="1" fill="#ffe1a6"/></svg>SAKURA</a><a href="#setup">Настройка</a><a href="#support">Поддержка</a></nav>
 </div></header>
 <main><div class="hero">
 <h1>Твой пульт <span>эфира</span></h1>
@@ -222,6 +276,7 @@ footer .btn.secondary:hover{color:#ffac59}
 <button class="theme" style="--c:#dcbc83" data-i="0" aria-pressed="false">Black Gold</button>
 <button class="theme" style="--c:#42dff8" data-i="2" aria-pressed="false">Cyber Pro</button>
 <button class="theme" style="--c:#b0c577" data-i="3" aria-pressed="false">Tactical Pro</button>
+<button type="button" class="theme sakura-choice" style="--c:#ffadd4" data-i="4" aria-pressed="false"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(72)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(144)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(216)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(288)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><circle r="1" fill="#ffe1a6"/></svg>SAKURA <small>Предпросмотр</small></button>
 </div></div>
 <style>
 #widgetDemo{--w:#ffcd77;--wf:Georgia,serif;--ws:30%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--w) 16%,#08090c),#08090c 68%);padding:clamp(16px,3vh,36px) 12px;color:#fff;text-align:center;box-sizing:border-box;min-height:380px}
@@ -260,7 +315,7 @@ footer .btn.secondary:hover{color:#ffac59}
 </div>
 <script>
 (()=>{
-const assets=[["assets/btp231-blackgold-frame.png","assets/btp231-blackgold-legendary-v12-lid.png","assets/btp231-blackgold-legendary-v12-body.png","assets/btp231-blackgold-legendary-v12-closed.png"],["assets/btp231-inferno-frame.png","assets/btp231-inferno-legendary-v12-lid.png","assets/btp231-inferno-legendary-v12-body.png","assets/btp231-inferno-legendary-v12-closed.png"],["assets/btp231-cyber-frame.png","assets/btp231-cyber-legendary-v12-lid.png","assets/btp231-cyber-legendary-v12-body.png","assets/btp231-cyber-legendary-v12-closed.png"],["assets/btp231-tactical-frame.png","assets/btp231-tactical-legendary-v12-lid.png","assets/btp231-tactical-legendary-v12-body.png","assets/btp231-tactical-legendary-v12-closed.png"]];
+const assets=[["assets/btp231-blackgold-frame.png","assets/btp231-blackgold-legendary-v12-lid.png","assets/btp231-blackgold-legendary-v12-body.png","assets/btp231-blackgold-legendary-v12-closed.png"],["assets/btp231-inferno-frame.png","assets/btp231-inferno-legendary-v12-lid.png","assets/btp231-inferno-legendary-v12-body.png","assets/btp231-inferno-legendary-v12-closed.png"],["assets/btp231-cyber-frame.png","assets/btp231-cyber-legendary-v12-lid.png","assets/btp231-cyber-legendary-v12-body.png","assets/btp231-cyber-legendary-v12-closed.png"],["assets/btp231-tactical-frame.png","assets/btp231-tactical-legendary-v12-lid.png","assets/btp231-tactical-legendary-v12-body.png","assets/btp231-tactical-legendary-v12-closed.png"],["assets/sakura-frame.png","assets/sakura-legendary-v12-lid.png","assets/sakura-legendary-v12-body.png","assets/sakura-legendary-v12-closed.png"]];
 const box=document.querySelector('#widgetDemo'),trigger=box.querySelector('button'),label=box.querySelector('p'),digits=box.querySelector('.wd-time');
 let end=Date.now()+7200000;
 function tick(){
@@ -283,6 +338,60 @@ window.themeDemo(1);tick();setInterval(tick,250);
 </script>
 
 </section>
+<section id="sakura" aria-labelledby="sk-heading">
+<div class="eyebrow">Предпросмотр темы</div>
+<h2 id="sk-heading"><span>SAKURA</span> · Лунная сакура</h2>
+<p class="sk-intro">Лисёнок встречает донаты, а цветы сакуры украшают таймеры и сундуки. Посмотри, как аниме-тема выглядит на стриме и в самой программе.</p>
+<div class="sk-gallery">
+ <button class="sk-shot" type="button" aria-haspopup="dialog" aria-label="Увеличить изображение">
+  <img loading="lazy" decoding="async" width="1920" height="1080" src="assets/sakura-02.webp" alt="Таймеры, цель сбора и оповещение с лисёнком на фоне японского города ночью">
+  <span class="sk-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M10 7V13M7 10H13"/></svg></span>
+ </button>
+ <div class="sk-options" role="group" aria-label="Снимки темы SAKURA">
+  <button type="button" aria-pressed="true" data-caption="Таймеры, цель сбора и оповещение с лисёнком на фоне японского города ночью"><img loading="lazy" decoding="async" src="assets/sakura-02.webp" alt=""><span>Сцена OBS</span></button>
+  <button type="button" aria-pressed="false" data-caption="Пульт эфира с таймером, тремя сундуками и рулеткой в оформлении SAKURA"><img loading="lazy" decoding="async" src="assets/sakura-01.webp" alt=""><span>Пульт эфира</span></button>
+  <button type="button" aria-pressed="false" data-caption="Серебристый, розовый и золотой сундуки и пять секторов рулетки с цветами сакуры"><img loading="lazy" decoding="async" src="assets/sakura-03.webp" alt=""><span>Сундуки и рулетка</span></button>
+  <button type="button" aria-pressed="false" data-caption="Размещение таймеров, оповещений и статистики на сцене OBS в конструкторе BILL TIMER PRO"><img loading="lazy" decoding="async" src="assets/sakura-04.webp" alt=""><span>Конструктор виджетов</span></button>
+ </div>
+</div>
+<div class="sk-foot"><a class="sk-test" href="#themes"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(72)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(144)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(216)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(288)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><circle r="1" fill="#ffe1a6"/></svg>Попробовать сундук</a><p>SAKURA доступна для просмотра на сайте. В установщик 2.3.2 тема пока не входит.</p></div>
+<dialog id="sakura-dialog" aria-label="Снимок темы SAKURA">
+ <div class="controls"><button type="button" id="sk-size">Увеличить</button><button type="button" id="sk-close">Закрыть ×</button></div>
+ <div class="sk-pan"><img id="sk-full" alt=""></div>
+</dialog>
+</section>
+<script>
+(()=>{
+ const root=document.getElementById('sakura'),shot=root.querySelector('.sk-shot'),image=shot.querySelector('img');
+ const options=[...root.querySelectorAll('.sk-options button')];
+ function select(button){
+  for(const item of options)item.setAttribute('aria-pressed',String(item===button));
+  image.src=button.querySelector('img').src;
+  image.alt=button.dataset.caption;
+  shot.setAttribute('aria-label','Увеличить снимок «'+button.textContent.trim()+'»');
+ }
+ options.forEach(button=>button.addEventListener('click',()=>select(button)));
+ select(options[0]);
+ const modal=document.getElementById('sakura-dialog'),full=document.getElementById('sk-full');
+ const size=document.getElementById('sk-size'),pan=modal.querySelector('.sk-pan');
+ function resize(big){
+  full.classList.toggle('sk-large',big);
+  size.textContent=big?'Уместить целиком':'Увеличить';
+  pan.scrollLeft=0;pan.scrollTop=0;
+ }
+ shot.addEventListener('click',()=>{
+  full.src=image.src;full.alt=image.alt;resize(false);modal.showModal();
+ });
+ size.onclick=full.onclick=()=>resize(!full.classList.contains('sk-large'));
+ document.getElementById('sk-close').onclick=()=>modal.close();
+ modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+ root.querySelector('.sk-test').addEventListener('click',e=>{
+  e.currentTarget.hash=matchMedia('(max-width:760px)').matches?'widgetDemo':'themes';
+  document.querySelector('.sakura-choice').click();
+  requestAnimationFrame(()=>document.querySelector('#widgetDemo button').focus({preventScroll:true}));
+ });
+})();
+</script>
 <section id="features"><div class="eyebrow">Возможности</div><h2>Таймер и виджеты для OBS</h2>
 <div class="cols"><article><h3>Цена минуты</h3><p>Задай, сколько стоит минута эфира. Например, при цене 10 ₽ за минуту донат в 100 ₽ продлит стрим на 10 минут.</p></article>
 <article><h3>3D-сундуки</h3><p>Выбери стоимость обычного, редкого и легендарного сундуков. Настрой награды, шансы выпадения и звуки открытия.</p></article>
