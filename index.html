@@ -14,10 +14,13 @@
 <meta property="og:locale" content="ru_RU">
 <meta property="og:site_name" content="BILL TIMER PRO">
 <meta property="og:title" content="BILL TIMER PRO — каждый донат продлевает стрим">
-<meta property="og:description" content="Бесплатный таймер для стримеров с поддержкой Trula, DonationAlerts и OBS Studio.">
+<meta property="og:description" content="Семь оформлений рулетки, рамка веб-камеры и таймер за донаты из Trula и DonationAlerts. Бесплатно для Windows.">
 <meta property="og:url" content="https://mrbilltimer.github.io/">
-<meta property="og:image" content="https://mrbilltimer.github.io/assets/banner.png.png">
+<meta property="og:image" content="https://mrbilltimer.github.io/btp240-cover.jpg">
 
+<meta property="og:image:alt" content="BILL TIMER PRO 2.4.0 — новые рулетки и рамка веб-камеры">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/icon.ico">
 <meta name="theme-color" content="#130a08">
@@ -254,6 +257,42 @@ footer .btn.secondary:hover{color:#ffac59}
  .sk-zoom{width:32px;height:32px;right:6px;bottom:6px}
  #sakura-dialog .controls{font-size:.9rem;padding:8px;gap:8px}
 }
+
+/* Страница выпуска 2.4.0 */
+.cta small a{color:#ffbc74;text-decoration:underline;text-underline-offset:.24em}
+.cta small a:hover{color:#ffdfbd}
+#release{display:grid;grid-template-columns:1.04fr 1fr;align-items:center;gap:clamp(28px,6.1vw,86px);padding-block:clamp(28px,4.2vw,64px)}
+#release h2{margin-bottom:20px}
+#release p{margin-block:0 15px}
+#release p strong{color:var(--milk)}
+#release .preview{display:block;position:relative;width:100%;border:1px solid #335655;border-radius:14px;cursor:zoom-in;overflow:hidden}
+#release .preview img{display:block;width:100%;height:auto}
+#release .preview:hover{border-color:#70d4c6}
+#release .preview:hover .sk-zoom{background:#10564e}
+#release .sk-zoom{background:#072326dd;border-color:#aadfd0b3;bottom:auto;top:12px}
+#release .try{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:#ffaf67;margin-top:8px}
+#release .try:hover{color:#ffce90}
+#release .try:after{content:'↓'}
+#picture[data-poster] #full{max-width:min(95vw,1800px);max-height:calc(95svh - 55px);width:auto;height:auto}
+#picture[data-poster] #full.large{width:1800px;max-width:none;max-height:none}
+#download #installer-hash{overflow-wrap:anywhere;display:block;margin-top:8px;color:#ffdcbe}
+#download .bytes{font-size:.875rem}
+#themes .theme{min-width:0}
+#themes .theme:before{flex:none}
+#themes .sakura-choice{grid-column:1/-1}
+#themes .sakura-choice small{font-size:.82rem}
+#themes .chooser .new{color:var(--c);border-color:color-mix(in srgb,var(--c) 37%,#241718);background:linear-gradient(120deg,color-mix(in srgb,var(--c) 9%,#1b1111),#1a120f)}
+#themes .chooser .new:is(:hover,[aria-pressed=true]){border-color:var(--c);background:color-mix(in srgb,var(--c) 15%,#1b100e)}
+#themes #widgetDemo[data-themeid="5"]{--w:#ffcd76;--wf:Georgia,'Times New Roman',serif;--glow:#ff7416}
+#themes #widgetDemo[data-themeid="6"]{--w:#ffadd7;--wf:Georgia,'Times New Roman',serif;--glow:#ff185b}
+#themes #widgetDemo:is([data-themeid="5"],[data-themeid="6"]) .wd-clock{clip-path:none;container-type:inline-size;background:var(--wframe) center / contain no-repeat;aspect-ratio:3;padding:0}
+#themes #widgetDemo:is([data-themeid="5"],[data-themeid="6"]) .wd-clock:after{display:none}
+#themes #widgetDemo:is([data-themeid="5"],[data-themeid="6"]) .wd-clock :is(small,.wd-time){position:absolute;left:50%;transform:translate(-50%,-50%);white-space:nowrap;line-height:1;text-align:center}
+#themes #widgetDemo:is([data-themeid="5"],[data-themeid="6"]) .wd-clock small{top:36%;font:700 4.38cqw/1 Inter,Arial,sans-serif;letter-spacing:0;text-shadow:0 .06em .12em #000}
+#themes #widgetDemo:is([data-themeid="5"],[data-themeid="6"]) .wd-clock .wd-time{font-size:13.6cqw;letter-spacing:.015em;top:63%;text-shadow:0 .05em .13em #000,0 0 .11em var(--glow)}
+@media(max-width:980px){#release{gap:26px}#release p{font-size:.94rem}#release .eyebrow{font-size:.73rem;letter-spacing:.08em}}
+@media(max-width:760px){#release{grid-template-columns:1fr;padding-block:34px}#release .preview{width:min(100%,520px);margin:auto}#release .sk-zoom{top:8px;right:8px}}
+@media(max-width:360px){#themes .chooser{gap:7px}#themes .theme{gap:6px;padding-inline:5px}}
 </style></head>
 <body id="top">
 <header><div class="top">
@@ -264,19 +303,36 @@ footer .btn.secondary:hover{color:#ffac59}
 <main><div class="hero">
 <h1>Твой пульт <span>эфира</span></h1>
 <p class="tagline">Продлевай стрим за донаты из Trula и DonationAlerts</p>
-<div class="cta"><a class="btn" href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/download/pro-stable-v2.3.8/BILL_TIMER_PRO_Setup_2.3.8.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><small>Бесплатно &nbsp; · &nbsp; v2.3.8</small></div>
-<button id="zoom" aria-label="Увеличить снимок пульта эфира"><img id="screen" src="assets/btp231-pult231.png" width="1898" height="993" alt="Пульт эфира BILL TIMER PRO 2.3.1 с таймером, сундуками и рулеткой"></button>
+<div class="cta"><a class="btn" href="https://github.com/mrbilltimer/mrbilltimer.github.io/releases/download/pro-stable-v2.4.0/BILL_TIMER_PRO_Setup_2.4.0.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><small>Бесплатно &nbsp; · &nbsp; <a href="#release">Что нового в 2.4.0?</a></small></div>
+<button id="zoom" aria-label="Увеличить снимок пульта эфира"><img id="screen" src="btp240-pult.jpg" width="1898" height="993" alt="Пульт эфира BILL TIMER PRO 2.4.0 с таймером, сундуками и рулеткой"></button>
 </div>
 <div class="content">
+<section id="release" aria-labelledby="release-heading">
+<div>
+ <div class="eyebrow">Версия 2.4.0 · 21 декабря 2026</div>
+ <h2 id="release-heading">Семь рулеток и рамка для веб-камеры</h2>
+ <p>У каждой темы теперь свой корпус рулетки. В окне видно пять секторов, а указатель в центре показывает выигрыш. Призы и шансы задаёшь ты.</p>
+ <p>В «Оформлении» появились две бесплатные темы. В <strong>«Стимпанке»</strong> тебя встречает механическая сова, а в <strong>MIDNIGHT KISS</strong> таймеры украшают рубины и чёрные розы.</p>
+ <p>Добавь в сцену рамки для всего экрана, чата и веб-камеры. Выбери кадр 16:9, 4:3 или квадрат. Видео с камеры и сообщения из внешнего чата размести под рамками в OBS. Прямое подключение чатов появится позже.</p>
+ <p>На вкладке «Анимированные темы» можно посмотреть эскизы будущих бесплатных и платных оформлений.</p>
+ <a class="try" href="#themes">Попробовать новую тему</a>
+</div>
+<button type="button" class="preview" id="compare" aria-label="Рассмотреть все семь рулеток" aria-haspopup="dialog">
+ <img src="btp240-roulettes.jpg" width="1800" height="2120" loading="lazy" decoding="async" alt="Рулетки Стимпанк, Midnight Kiss, Sakura, Inferno Pro, Cyber Pro, Black Gold и Tactical Pro">
+ <span class="sk-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M10 7V13M7 10H13"/></svg></span>
+</button>
+</section>
 <section id="themes">
 <div><div class="eyebrow">Оформление</div><h2>Как это выглядит в эфире</h2>
 <p>Выбери тему и нажми «Тестовый донат». Сундук откроется и добавит 15 минут на таймер. Попробовать можно бесплатно, без подключения к OBS.</p>
 <div class="chooser" aria-label="Тема виджета" role="group">
-<button class="theme" style="--c:#ff7f2e" data-i="1" aria-pressed="true">Inferno Pro</button>
+<button type="button" class="theme new" style="--c:#ffcd76" data-i="5" aria-pressed="true">Стимпанк</button>
+<button type="button" class="theme new" style="--c:#ff91b4" data-i="6" aria-pressed="false">Midnight Kiss</button>
+<button class="theme" style="--c:#ff7f2e" data-i="1" aria-pressed="false">Inferno Pro</button>
 <button class="theme" style="--c:#dcbc83" data-i="0" aria-pressed="false">Black Gold</button>
 <button class="theme" style="--c:#42dff8" data-i="2" aria-pressed="false">Cyber Pro</button>
 <button class="theme" style="--c:#b0c577" data-i="3" aria-pressed="false">Tactical Pro</button>
-<button type="button" class="theme sakura-choice" style="--c:#ffadd4" data-i="4" aria-pressed="false"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(72)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(144)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(216)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(288)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><circle r="1" fill="#ffe1a6"/></svg>SAKURA <small>Новинка</small></button>
+<button type="button" class="theme sakura-choice" style="--c:#ffadd4" data-i="4" aria-pressed="false"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(72)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(144)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(216)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(288)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><circle r="1" fill="#ffe1a6"/></svg>SAKURA <small>Лунная сакура</small></button>
 </div></div>
 <style>
 #widgetDemo{--w:#ffcd77;--wf:Georgia,serif;--ws:30%;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;isolation:isolate;background:radial-gradient(ellipse at 50% 60%,color-mix(in srgb,var(--w) 16%,#08090c),#08090c 68%);padding:clamp(16px,3vh,36px) 12px;color:#fff;text-align:center;box-sizing:border-box;min-height:380px}
@@ -315,7 +371,7 @@ footer .btn.secondary:hover{color:#ffac59}
 </div>
 <script>
 (()=>{
-const assets=[["assets/btp231-blackgold-frame.png","assets/btp231-blackgold-legendary-v12-lid.png","assets/btp231-blackgold-legendary-v12-body.png","assets/btp231-blackgold-legendary-v12-closed.png"],["assets/btp231-inferno-frame.png","assets/btp231-inferno-legendary-v12-lid.png","assets/btp231-inferno-legendary-v12-body.png","assets/btp231-inferno-legendary-v12-closed.png"],["assets/btp231-cyber-frame.png","assets/btp231-cyber-legendary-v12-lid.png","assets/btp231-cyber-legendary-v12-body.png","assets/btp231-cyber-legendary-v12-closed.png"],["assets/btp231-tactical-frame.png","assets/btp231-tactical-legendary-v12-lid.png","assets/btp231-tactical-legendary-v12-body.png","assets/btp231-tactical-legendary-v12-closed.png"],["assets/sakura-frame.png","assets/sakura-legendary-v12-lid.png","assets/sakura-legendary-v12-body.png","assets/sakura-legendary-v12-closed.png"]];
+const assets=[["assets/btp231-blackgold-frame.png","assets/btp231-blackgold-legendary-v12-lid.png","assets/btp231-blackgold-legendary-v12-body.png","assets/btp231-blackgold-legendary-v12-closed.png"],["assets/btp231-inferno-frame.png","assets/btp231-inferno-legendary-v12-lid.png","assets/btp231-inferno-legendary-v12-body.png","assets/btp231-inferno-legendary-v12-closed.png"],["assets/btp231-cyber-frame.png","assets/btp231-cyber-legendary-v12-lid.png","assets/btp231-cyber-legendary-v12-body.png","assets/btp231-cyber-legendary-v12-closed.png"],["assets/btp231-tactical-frame.png","assets/btp231-tactical-legendary-v12-lid.png","assets/btp231-tactical-legendary-v12-body.png","assets/btp231-tactical-legendary-v12-closed.png"],["assets/sakura-frame.png","assets/sakura-legendary-v12-lid.png","assets/sakura-legendary-v12-body.png","assets/sakura-legendary-v12-closed.png"],["btp240-steampunk-timer.webp","btp240-steampunk-lid.webp","btp240-steampunk-body.webp","btp240-steampunk-closed.webp"],["btp240-midnight-timer.webp","btp240-midnight-lid.webp","btp240-midnight-body.webp","btp240-midnight-closed.webp"]];
 const box=document.querySelector('#widgetDemo'),trigger=box.querySelector('button'),label=box.querySelector('p'),digits=box.querySelector('.wd-time');
 let end=Date.now()+7200000;
 function tick(){
@@ -333,7 +389,7 @@ trigger.addEventListener('click',()=>{
  setTimeout(()=>{end=Math.max(end,Date.now())+900000;tick();label.textContent='К таймеру в демо добавлено 15 минут.'},950);
  setTimeout(()=>{box.classList.remove('wd-open');trigger.disabled=false},2500);
 });
-window.themeDemo(1);tick();setInterval(tick,250);
+window.themeDemo(5);tick();setInterval(tick,250);
 })();
 </script>
 
@@ -341,17 +397,17 @@ window.themeDemo(1);tick();setInterval(tick,250);
 <section id="sakura" aria-labelledby="sk-heading">
 <div class="eyebrow">Аниме-тема</div>
 <h2 id="sk-heading"><span>SAKURA</span> · Лунная сакура</h2>
-<p class="sk-intro">Лисёнок встречает донаты, а цветы сакуры украшают таймеры и сундуки. Посмотри, как аниме-тема выглядит на стриме и в самой программе.</p>
+<p class="sk-intro">Лисёнок встречает донаты, а цветы сакуры украшают таймеры и рулетку. На снимках из версии 2.4.0 показаны тестовые данные. В OBS под рамками можно разместить игру, видео с камеры и внешний чат.</p>
 <div class="sk-gallery">
  <button class="sk-shot" type="button" aria-haspopup="dialog" aria-label="Увеличить изображение">
-  <img loading="lazy" decoding="async" width="1920" height="1080" src="assets/sakura-02.webp" alt="Таймеры, цель сбора и оповещение с лисёнком на фоне японского города ночью">
+  <img loading="lazy" decoding="async" width="1800" height="1012" src="btp240-sk-02.jpg" alt="Предпросмотр сцены с таймерами, рамкой веб-камеры, примером чата и оповещением с лисёнком">
   <span class="sk-zoom" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21M10 7V13M7 10H13"/></svg></span>
  </button>
  <div class="sk-options" role="group" aria-label="Снимки темы SAKURA">
-  <button type="button" aria-pressed="true" data-caption="Таймеры, цель сбора и оповещение с лисёнком на фоне японского города ночью"><img loading="lazy" decoding="async" src="assets/sakura-02.webp" alt=""><span>Сцена OBS</span></button>
-  <button type="button" aria-pressed="false" data-caption="Пульт эфира с таймером, тремя сундуками и рулеткой в оформлении SAKURA"><img loading="lazy" decoding="async" src="assets/sakura-01.webp" alt=""><span>Пульт эфира</span></button>
-  <button type="button" aria-pressed="false" data-caption="Серебристый, розовый и золотой сундуки и пять секторов рулетки с цветами сакуры"><img loading="lazy" decoding="async" src="assets/sakura-03.webp" alt=""><span>Сундуки и рулетка</span></button>
-  <button type="button" aria-pressed="false" data-caption="Размещение таймеров, оповещений и статистики на сцене OBS в конструкторе BILL TIMER PRO"><img loading="lazy" decoding="async" src="assets/sakura-04.webp" alt=""><span>Конструктор виджетов</span></button>
+  <button type="button" aria-pressed="true" data-caption="Предпросмотр сцены с таймерами, рамкой веб-камеры, примером чата и оповещением с лисёнком"><img loading="lazy" decoding="async" src="btp240-sk-02.jpg" alt=""><span>Предпросмотр сцены</span></button>
+  <button type="button" aria-pressed="false" data-caption="Пульт эфира BILL TIMER PRO 2.4.0 с таймером, сундуками и рулеткой в теме SAKURA"><img loading="lazy" decoding="async" src="btp240-sk-01.jpg" alt=""><span>Пульт эфира</span></button>
+  <button type="button" aria-pressed="false" data-caption="Рулетка с цветами сакуры, пятью видимыми секторами и настройками шансов"><img loading="lazy" decoding="async" src="btp240-sk-03.jpg" alt=""><span>Рулетка со временем</span></button>
+  <button type="button" aria-pressed="false" data-caption="Настройка рамки веб-камеры и слоёв сцены в конструкторе виджетов"><img loading="lazy" decoding="async" src="btp240-sk-04.jpg" alt=""><span>Конструктор виджетов</span></button>
  </div>
 </div>
 <div class="sk-foot"><a class="sk-test" href="#themes"><svg width="20" height="20" viewBox="-12 -12 24 24" fill="currentColor" aria-hidden="true"><path transform="rotate(0)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(72)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(144)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(216)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><path transform="rotate(288)" d="M0 -1.6 Q-5.8 -4.1 -3 -10.6 L0 -9 L3 -10.6 Q5.8 -4.1 0 -1.6Z"/><circle r="1" fill="#ffe1a6"/></svg>Попробовать сундук</a><p>Открой «Оформление» и выбери SAKURA. Для отдельного виджета выбери тему в конструкторе.</p></div>
@@ -397,7 +453,7 @@ window.themeDemo(1);tick();setInterval(tick,250);
 <article><h3>3D-сундуки</h3><p>Выбери стоимость обычного, редкого и легендарного сундуков. Настрой награды, шансы выпадения и звуки открытия.</p></article>
 <article><h3>Рулетка</h3><p>Укажи порог для запуска, время на каждом секторе и вероятность выигрыша. Перед стримом проверь вращение в тестовом режиме.</p></article></div>
 <div class="cols"><article><h3>Оповещения</h3><p>Показывай сообщения из обоих сервисов донатов. Подбери картинку, звук и голос для озвучки. Оповещения работают и при выключенном таймере.</p></article>
-<article><h3>Виджеты OBS</h3><p>Собери сцену в конструкторе. Настрой оформление каждого виджета, таймер продления и новый таймер длительности стрима «Стрим идёт». Подбери размер и прозрачность.</p></article>
+<article><h3>Виджеты OBS</h3><p>Собери сцену из таймеров, оповещений, рамок и шкал. Настрой размер и прозрачность. Выведи всё по одной ссылке или добавь нужные виджеты по отдельности.</p></article>
 <article><h3>Статистика эфира</h3><p>Посмотри, кто поддержал стрим и сколько времени добавили донаты. Историю можно выгрузить в CSV.</p></article></div>
 </section>
 <section id="setup"><div class="eyebrow">Настройка</div><h2>Три шага до стрима</h2><div class="cols">
@@ -405,8 +461,11 @@ window.themeDemo(1);tick();setInterval(tick,250);
 <article><b>02</b><h3>Подключи донаты</h3><p>В разделе «Подключение» выбери Trula или DonationAlerts и следуй подсказкам сервиса.</p></article>
 <article><b>03</b><h3>Добавь виджет в OBS</h3><p>Скопируй ссылку из конструктора в источник «Браузер». Задай размер сцены и проверь тестовый донат.</p></article>
 </div></section>
-<section id="download"><div><div class="eyebrow">Скачать</div><h2>BILL TIMER PRO 2.3.8</h2><p>Windows 10 и 11 x64 &nbsp;·&nbsp; 147,50 МБ &nbsp;·&nbsp; Бесплатно</p><p>В версии 2.3.8 сундуки и рулетка не расходуют ресурсы на отрисовку в ожидании доната. В разделе «Система и справка» выбери режим нагрузки на видеокарту — «Экономия», «Баланс» или «Качество».</p><div class="bar"><a class="btn" href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/download/pro-stable-v2.3.8/BILL_TIMER_PRO_Setup_2.3.8.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><a href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/tag/pro-stable-v2.3.8" target="_blank" rel="noopener noreferrer">Релиз на GitHub</a></div><div id="count" hidden title="Все установщики BILL TIMER и BILL TIMER PRO на GitHub, включая бета-версии"><strong id="downloads"></strong> <span id="downloadLabel"></span></div></div>
+<section id="download"><div><div class="eyebrow">Скачать</div><h2>BILL TIMER PRO 2.4.0</h2><p>Windows 10 и 11 x64 &nbsp;·&nbsp; 173,09 МБ &nbsp;·&nbsp; Бесплатно</p><p>Выбери одно из семи бесплатных оформлений. Перед эфиром проверь виджеты в конструкторе и обнови источники «Браузер» в OBS. Прежние ссылки подходят.</p><div class="bar"><a class="btn" href="https://github.com/mrbilltimer/mrbilltimer.github.io/releases/download/pro-stable-v2.4.0/BILL_TIMER_PRO_Setup_2.4.0.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><a href="https://github.com/mrbilltimer/mrbilltimer.github.io/releases/tag/pro-stable-v2.4.0" target="_blank" rel="noopener noreferrer">Релиз на GitHub</a></div><div id="count" hidden title="Все установщики BILL TIMER и BILL TIMER PRO на GitHub, включая бета-версии"><strong id="downloads"></strong> <span id="downloadLabel"></span></div></div>
 <div><details open><summary>Почему Windows показывает предупреждение?</summary><p>Установщик пока без цифровой подписи. Загружай его только с официальной страницы проекта. Проверь файл средствами защиты Windows.</p></details>
+<details><summary>Как проверить установщик?</summary><p class="bytes">BILL_TIMER_PRO_Setup_2.4.0.exe<br>181 500 038 байт<br>Контрольная сумма SHA-256<code id="installer-hash">2a198d82cc62e54aac2764c2bb1d5bd2d7a3e2c0be6b7b7bd91743abd3e86241</code></p></details>
+<details><summary>Где включить рамку веб-камеры?</summary><p>В разделе «Конструктор виджетов» открой «Донатные оповещения» и нажми на глаз у слоя «Рамка веб-камеры». Настрой размер и сохрани изменения. В OBS размести источник «Устройство захвата видео» под источником с рамкой.</p></details>
+<details><summary>Почему у рулетки нет корпуса?</summary><p>Если в прежней раскладке рамка была отключена, открой «Рулетка со временем» → «Секторы и шансы». Нажми «Показать корпус» и сохрани настройки.</p></details>
 <details><summary>Нужна ли подписка?</summary><p>Программа бесплатная. Автора можно поддержать по желанию.</p></details>
 <details><summary>Где хранится история донатов?</summary><p>Локально на твоём компьютере.</p></details>
 <details><summary>Как обновить программу?</summary><p>Заверши эфир и сохрани резервную копию настроек. При ручной установке выйди из программы через трей и запусти установщик поверх предыдущей версии. После обновления перезагрузи источники «Браузер» в OBS. Прежние ссылки подходят.</p></details>
@@ -417,7 +476,7 @@ window.themeDemo(1);tick();setInterval(tick,250);
 <a href="https://live.vkvideo.ru/mrbill" target="_blank" rel="noopener noreferrer">VK Видео Live</a><a href="https://www.youtube.com/@MrBill1" target="_blank" rel="noopener noreferrer">YouTube</a></div></div></section>
 <footer><span>© 2026 BILL TIMER PRO · Мистер Билл</span><a href="#top">Наверх ↑</a></footer>
 </div></main>
-<dialog id="picture" aria-label="Пульт эфира"><div class="controls"><button id="enlarge">Увеличить</button><button id="close">Закрыть ×</button></div><div id="pan"><img alt="Главный экран программы версии 2.3.1" id="full"></div></dialog>
+<dialog id="picture" aria-label="Пульт эфира"><div class="controls"><button id="enlarge">Увеличить</button><button id="close">Закрыть ×</button></div><div id="pan"><img alt="Главный экран программы версии 2.4.0" id="full"></div></dialog>
 <script>
 (()=>{
 const $=s=>document.getElementById(s);
@@ -425,8 +484,16 @@ const toggle=val=>{$('nav').classList.toggle('open',val);$('menu').setAttribute(
 $('menu').onclick=()=>toggle(!$('nav').classList.contains('open'));
 $('nav').onclick=()=>toggle(false);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')toggle(false)});
-const setSize=big=>{$('full').classList.toggle('large',big);$('enlarge').textContent=big?'Уместить целиком':'Увеличить';$('pan').scrollTop=0;$('pan').scrollLeft=big?($('pan').scrollWidth-$('pan').clientWidth)*.65:0};
-$('zoom').onclick=()=>{$('full').src=$('screen').src;$('picture').showModal();setSize(innerWidth<740)};
+const setSize=big=>{$('full').classList.toggle('large',big);$('enlarge').textContent=big?'Уместить целиком':'Увеличить';$('pan').scrollTop=0;$('pan').scrollLeft=big&&!$('picture').hasAttribute('data-poster')?($('pan').scrollWidth-$('pan').clientWidth)*.65:0};
+function preview(image,poster){
+ const pic=$('picture'),full=$('full');
+ pic.toggleAttribute('data-poster',poster);
+ pic.setAttribute('aria-label',poster?'Все семь рулеток':'Пульт эфира');
+ full.src=image.src;full.alt=image.alt;
+ pic.showModal();setSize(!poster&&innerWidth<740);
+}
+$('zoom').onclick=()=>preview($('screen'),false);
+$('compare').onclick=()=>preview($('compare').querySelector('img'),true);
 $('close').onclick=()=>$('picture').close();
 $('picture').onclick=e=>{if(e.target===$('picture'))$('picture').close()};
 $('enlarge').onclick=$('full').onclick=()=>setSize(!$('full').classList.contains('large'));
