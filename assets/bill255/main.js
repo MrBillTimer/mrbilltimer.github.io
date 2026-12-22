@@ -25,7 +25,7 @@
     const mount = (node,id,kind) => layers.push(window.billLiveFX.mount(node,id,kind?{overlay:true,kind}:{preview:true}));
     if(exhibit.open){
       mount($('.spark'),active.id);
-      if(mode===1 && active.id!=='newyear') mount(chest,active.id,'chest');
+      if(mode===1) mount(chest,active.id,'chest');
       else if(mode===2) mount($('.wheelFX'),active.id,'wheel');
     }else if(!$('dialog[open]')){
       cards.filter(c=>!c.el.hidden).forEach(card=>mount(card.cover,card.id));mount($('.heroimage'),cards[hero].id);
@@ -50,7 +50,6 @@
     refreshLayers();
   });
   if(location.hash==='#sakura')location.replace('#store');
-  const gift=$('#gift255'),ctx=gift.getContext('2d');
   const track = $('#strip253');
   [3,20,1,5,45,2,15,30,10,1,5,15,3,10,30,5,60,10,20,2,30,45,5,10,30,15,3,5].forEach(value => {
     const item = document.createElement('span');
@@ -77,14 +76,8 @@
       update(); interval=setInterval(update,1000); return;
     }
     const animate = () => {
-      const ms = !motion ? 3400 : (Date.now()-start)%(mode===1&&active.id==='newyear'?7800:6000);
+      const ms = !motion ? 3400 : (Date.now()-start)%6000;
       if(mode===1){
-        if(active.id==='newyear'){
-          ctx.clearRect(0,0,512,512);window.billNewYearGift.draw(ctx,ms,2);
-          chest.style.setProperty('--lift',Math.max(0,Math.min(1,(ms-1680)/470,(6370-ms)/460)));
-          if(motion)frame=requestAnimationFrame(animate);
-          return;
-        }
         const lift = Math.min(1,Math.max(0,(ms-470)/580),Math.max(0,(5300-ms)/420));
         chest.revealMs=ms; chest.revealLevel=lift;
         chest.style.setProperty('--lift',lift);
@@ -100,16 +93,15 @@
   function showPreview(index){
     active=cards[index];
     reel.dataset.cabinet=active.asset;
+    const clock=$('.time253');clock.dataset.timeFace=active.asset;clock.dataset.skin=active.id;
     $('#sampleTitle').textContent=active.name;
     $('#buy253').href=active.gift.replace('#gift/','#buy/');
     $('#buy253').textContent='В BILL STORE · '+active.price+' ₽';
-    tabs[1].textContent=active.id==='newyear'?'Подарок':'Сундук';
     exhibit.style.setProperty('--tone',active.tone);
     exhibit.style.setProperty('--art',active.art);
     reel.style.setProperty('--shell','url("'+imageURL(active.asset+'-wheel.webp')+'")');
     exhibit.style.setProperty('--sprite','url("'+imageURL(active.asset+'-chest.webp')+'")');
     exhibit.style.setProperty('--wframe','url("'+imageURL(active.asset+'-frame.webp')+'")');
-    gift.hidden=active.id!=='newyear';chest.dataset.gift=String(!gift.hidden);
     exhibit.showModal(); showMode(0);
   }
   function setMotion(value){
