@@ -246,6 +246,40 @@ footer .btn.secondary:hover{color:#ffac59}
 @media(min-width:681px){#billhero .copy{padding-bottom:92px}}
 @media(max-width:680px){#billhero .hero-socials{gap:7px;margin-top:15px}#billhero .hero-socials a{flex:1 1 auto;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){#billhero .hero-socials a{transition:none}#billhero .hero-socials a:hover{transform:none}}
+
+/* VK Видео Live — only visible when the channel reports an active public stream. */
+#billLive[hidden],#billLivePreview[hidden],#billLiveFrame[hidden]{display:none!important}
+#billLive{position:relative;min-width:0;width:min(100%,440px);justify-self:center;align-self:center;overflow:hidden;border:1px solid #ffaf468c;border-radius:14px;background:#10131aee;box-shadow:0 12px 40px #0008;z-index:40;color:#f5f4f3}
+#billLive .live-head,#billLive .live-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px}
+#billLive .live-state{display:inline-flex;align-items:center;gap:7px;color:#ff5266;font-size:12px;font-weight:800;letter-spacing:1px;white-space:nowrap}
+#billLive .live-state i{width:8px;height:8px;border-radius:50%;background:#ff5266;box-shadow:0 0 12px #ff5266}
+#billLive .live-provider{display:flex;align-items:center;gap:6px;color:#f4f4f5;font-weight:700;font-size:12px;white-space:nowrap}
+#billLive .live-provider svg{width:19px;height:19px;color:#ff4d66;flex:none}
+#billLive .live-screen{position:relative;aspect-ratio:16/9;background:#080b13;overflow:hidden}
+#billLivePreview{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;background:#080b13;color:white;border:0;cursor:pointer}
+#billLivePreview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.84}
+#billLivePreview .live-play{position:relative;display:grid;place-items:center;z-index:1;width:58px;height:58px;border:1px solid #ffffff54;border-radius:50%;background:#080b12cd;box-shadow:0 4px 20px #0008;transition:background .2s,transform .2s}
+#billLivePreview:hover .live-play{background:#ffac41;color:#16100c;transform:scale(1.07)}
+#billLivePreview .live-play svg{width:25px;height:25px;margin-left:3px}
+#billLive iframe{display:block;width:100%;height:100%;border:0}
+#billLive .live-name{font-size:14px;font-weight:750;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#billLive .live-title{font-size:12px;color:#b9bac3;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%;padding:0 15px 12px}
+#billLive .live-foot a{color:#ffb84e;font-size:13px;font-weight:750;white-space:nowrap}
+#billLive a:focus-visible,#billLive button:focus-visible{outline:2px solid #ffb84e;outline-offset:-3px}
+@media(min-width:1051px){
+ #billhero.has-live .ins{display:grid;grid-template-columns:minmax(0,1.52fr) minmax(0,1fr);gap:clamp(16px,2.4vw,48px)}
+ #billhero.has-live .copy{min-width:0}
+ #billhero.has-live h1{font-size:clamp(47px,5.25vw,100px)}
+ #billhero.has-live .mainactions{flex-wrap:wrap}
+ #billLive{margin-bottom:48px}
+}
+@media(min-width:681px) and (max-width:1050px){
+ #billhero.has-live .ins{display:flex;flex-direction:column;align-items:flex-start;padding-bottom:82px}
+ #billhero.has-live .copy{padding-bottom:22px}
+ #billLive{align-self:flex-start}
+}
+@media(max-width:680px){#billLive{margin:0 auto 24px}#billLive .live-head,#billLive .live-foot{padding:10px 12px}}
+@media(prefers-reduced-motion:reduce){#billLivePreview .live-play{transition:none}}
 </style><link rel="stylesheet" href="assets/bill253/style.css"><link rel="stylesheet" href="assets/bill255/style.css?v=256"></head>
 <body id="top">
 <header><div class="top"><a class="brand" href="#top"><svg viewBox="0 0 28 31" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="17" r="11.5"/><path d="M14 10v7l5 3M10 1.8h8M14 2v3M22 4l3 3"/></svg><b>BILL TIMER <em>PRO</em></b></a>
@@ -261,6 +295,12 @@ footer .btn.secondary:hover{color:#ffac59}
 <div id="heroCount" hidden title="Все установщики BILL TIMER и BILL TIMER PRO на GitHub, включая бета-версии"><strong id="heroDownloads"></strong> <span id="heroDownloadLabel"></span></div>
 <div class="meta253">Бесплатно <span>•</span> Windows 10 / 11 x64 <span>•</span> <a href="#release">Версия 2.5.8</a></div>
 <div class="hero-socials" role="group" aria-label="Сообщество, стримы и поддержка"><a class="social-vk" href="https://vk.ru/billtimer" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M12.9 18.3C5.7 18.3 1.6 13.4 1.4 5.2h3.7c.1 6 2.8 8.6 4.9 9.1V5.2h3.5v5.2c2.1-.2 4.3-2.6 5-5.2H22c-.6 3.2-2.9 5.6-4.5 6.6 1.6.8 4.2 2.8 5.1 6.5h-3.8c-.8-2.6-2.9-4.6-5.3-4.9v4.9z"/></svg><span>ВКонтакте</span></a><a class="social-live" href="https://live.vkvideo.ru/mrbill" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="4"/><path d="m10 8.5 6 3.5-6 3.5z" fill="currentColor" stroke="none"/><circle cx="19.5" cy="4.5" r="2.5" fill="currentColor" stroke="#11141b"/></svg><span>VK Видео Live</span></a><a class="social-youtube" href="https://www.youtube.com/@MrBill1" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M22 7.1a3 3 0 0 0-2.2-2.2C17.9 4.4 12 4.4 12 4.4s-5.9 0-7.8.5A3 3 0 0 0 2 7.1a30 30 0 0 0 0 9.8 3 3 0 0 0 2.2 2.2c1.9.5 7.8.5 7.8.5s5.9 0 7.8-.5a3 3 0 0 0 2.2-2.2 30 30 0 0 0 0-9.8Z"/><path fill="#fff" d="m10 8.6 6 3.4-6 3.4z"/></svg><span>YouTube</span></a><a class="social-support" href="https://trula.io/dp/vkpl/mrbill" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.8a5.4 5.4 0 0 0-7.6 0L12 7l-1.2-1.2a5.4 5.4 0 0 0-7.6 7.6l1.2 1.2L12 22l7.6-7.4 1.2-1.2a5.4 5.4 0 0 0 0-7.6Z"/></svg><span>Поддержать</span></a></div></div>
+<aside id="billLive" hidden aria-label="Прямая трансляция Mr. Bill на VK Видео Live">
+ <div class="live-head"><span class="live-state"><i aria-hidden="true"></i> В ЭФИРЕ</span><span class="live-provider"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="4" width="20" height="16" rx="4"/><path fill="#fff" d="m10 8 6 4-6 4z"/></svg> VK Видео Live</span></div>
+ <div class="live-screen"><button id="billLivePreview" type="button" aria-label="Воспроизвести прямую трансляцию"><img id="billLiveImage" alt="" hidden><span class="live-play"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M5 3l16 9-16 9z"/></svg></span></button><iframe id="billLiveFrame" title="Прямой эфир Mr. Bill" hidden allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+ <div class="live-foot"><span class="live-name">Mr. Bill</span><a href="https://live.vkvideo.ru/mrbill" target="_blank" rel="noopener noreferrer">Смотреть стрим</a></div>
+ <div class="live-title" id="billLiveTitle" hidden></div>
+</aside>
 <div class="picker"><button class="see" data-preview="0"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L20 12 7 20Z"/></svg><b>НОВЫЙ ГОД LIVE</b></button><button id="previous" aria-label="Предыдущая тема"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Следующая тема"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="content">
 <section id="store"><div class="shead"><div><h2>Магазин анимированных тем</h2><p>Посмотри, как выглядят виджеты в эфире. Онлайн-продажи пока закрыты.</p></div><div class="storelinks"><button hidden id="fxSwitch" aria-pressed="true"><i aria-hidden="true"></i><span>Анимация</span></button><a href="https://mrbill-store.website.yandexcloud.net/#catalog">Открыть BILL STORE <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></div><div class="filters" role="group" aria-label="Фильтр тем"><button data-filter="all" aria-pressed="true">Все 13</button><button data-filter="season" aria-pressed="false">Сезонные</button><button data-filter="200" aria-pressed="false">За 200 ₽</button><button data-filter="500" aria-pressed="false">За 500 ₽</button></div>
@@ -632,6 +672,58 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
     rejectAnalytics();
     banner.hidden = consent === 'rejected';
   }
+})();
+</script>
+<script>
+(() => {
+ const hero=document.getElementById('billhero'), card=document.getElementById('billLive');
+ const preview=document.getElementById('billLivePreview'), image=document.getElementById('billLiveImage');
+ const frame=document.getElementById('billLiveFrame'), title=document.getElementById('billLiveTitle');
+ const endpoint='https://api.live.vkvideo.ru/v1/blog/mrbill/public_video_stream';
+ const player='https://live.vkvideo.ru/app/embed/mrbill?autoplay=true';
+ let activeId=null, pending=false, playing=false;
+ function hide(){
+  card.hidden=true; hero.classList.remove('has-live');
+  if(playing){frame.removeAttribute('src');frame.hidden=true;preview.hidden=false;playing=false;}
+  activeId=null;
+ }
+ function show(info){
+  if(activeId!==info.id && playing){frame.removeAttribute('src');frame.hidden=true;preview.hidden=false;playing=false;}
+  activeId=info.id;
+  const name=typeof info.title==='string'?info.title.trim():'';
+  title.textContent=name;title.hidden=!name;title.title=name;
+  if(!playing&&typeof info.previewUrl==='string'){
+   try{
+    const url=new URL(info.previewUrl);
+    if(url.protocol==='https:'&&url.hostname==='images.live.vkvideo.ru'){
+     if(image.getAttribute('src')!==url.href){image.hidden=true;image.src=url.href;}
+    }else image.hidden=true;
+   }catch{image.hidden=true;}
+  }else if(!playing){image.hidden=true;image.removeAttribute('src');}
+  card.hidden=false;hero.classList.add('has-live');
+ }
+ image.addEventListener('load',()=>{image.hidden=false;});
+ image.addEventListener('error',()=>{image.hidden=true;});
+ preview.addEventListener('click',()=>{
+  if(card.hidden||playing)return;
+  playing=true;preview.hidden=true;frame.hidden=false;frame.src=player;
+ });
+ async function refresh(){
+  if(pending)return;
+  pending=true;
+  const controller=new AbortController(), timeout=setTimeout(()=>controller.abort(),9000);
+  try{
+   const response=await fetch(endpoint,{credentials:'omit',cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw Error('VK Live '+response.status);
+   const info=await response.json();
+   if(info?.isOnline===true&&info.isEnded!==true&&info.isPublic===true&&info.isHidden!==true&&info.hasAccess!==false)show(info);
+   else hide();
+  }catch(error){hide();console.debug('VK Видео Live: статус недоступен',error);}
+  finally{clearTimeout(timeout);pending=false;}
+ }
+ refresh();
+ setInterval(refresh,30000);
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh();});
 })();
 </script>
 <script src="assets/bill255/fx.js?v=256"></script>
