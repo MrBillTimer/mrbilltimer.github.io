@@ -25,10 +25,10 @@
 #themes .theme:first-child{grid-column:1/-1}
 #themes .theme{white-space:normal;text-align:left}
 #themes .chooser{max-width:none;gap:8px}
-.box253>span,#themes .wd-box>span{display:block;position:absolute;inset:0;background:var(--sprite) 0 center/300% 100% no-repeat;pointer-events:none}
+.box253>:is(.closed253,.lid253,.body253),#themes .wd-box>:is(.wd-closed,.wd-lid,.wd-body){display:block;position:absolute;inset:0;background:var(--sprite) 0 center/300% 100% no-repeat;pointer-events:none}
 .box253>span.lid253,#themes .wd-box .wd-lid{background-position:50% center}
 .box253>span.body253,#themes .wd-box .wd-body{background-position:100% center}
-.box253[data-gift=true]>span{display:none}
+.box253[data-gift=true]>:is(.closed253,.lid253,.body253){display:none}
 #gift255{position:absolute;inset:0;width:100%;height:100%}
 #release .preview{position:relative}
 #release .preview img{display:block;width:100%;height:auto;object-fit:contain}
@@ -44,3 +44,38 @@
 #sampleTools .gift-link{font-size:14px}
 }
 @media(max-width:380px){.filters button{font-size:11px;padding:7px}.act button svg{display:none}.artcard .cover strong{font-size:17px}}
+
+/* Keep travelling scenery behind the widget. Only the three artwork
+   layers of a chest may paint its sprite. */
+#scenery .spark{isolation:isolate;z-index:0}
+#scenery .reel,#scenery .box253{isolation:isolate;z-index:1}
+#scenery .box253 .body253{opacity:clamp(0, var(--lift) * 5, 1)}
+#scenery .box253 .closed253{opacity:clamp(0, 1 - var(--lift) * 5, 1)}
+#scenery .box253>.bill-live-fx{z-index:3}
+#scenery .box253>div{z-index:4}
+#scenery .box253 .lid253{transform-origin:42% 51%}
+/* Use the same artwork openings as the 2.5.5 OBS cabinets. */
+.reel{--aperture:37.5% 15.05% 22.1%}
+.reel[data-cabinet=cyber]{--aperture:34.2% 15.15% 22.8%}
+.reel[data-cabinet=inferno]{--aperture:35.6% 15.05% 25.7%}
+.reel[data-cabinet=midnight]{--aperture:37.3% 16.05% 24.6%}
+.reel[data-cabinet=sakura]{--aperture:37.3% 18.2% 27.7%}
+.reel[data-cabinet=steampunk]{--aperture:35% 17% 27.7%}
+.reel[data-cabinet=tactical]{--aperture:32.3% 13.9% 25.5%}
+#scenery .insideReel{
+ inset:var(--aperture);z-index:4;
+ background-color:#0e1118;
+ background-image:linear-gradient(180deg,#01030bcc,transparent 39%,transparent 60%,#01030bd9),
+    linear-gradient(90deg,transparent 8%,color-mix(in srgb,var(--tone) 13%,transparent) 50%,transparent 92%);
+ box-shadow:inset 0 0 1.4cqw #0009;
+ font-variant-numeric:tabular-nums;
+}
+#scenery .insideReel:after{
+ border:clamp(1px,.27cqw,2px) solid var(--tone);border-radius:.7cqw;
+ background:linear-gradient(0deg,color-mix(in srgb,var(--tone) 15%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--tone) 15%,transparent));
+ box-shadow:inset 0 0 2cqw color-mix(in srgb,var(--tone) 30%,transparent),0 0 .65cqw #0009;
+}
+#strip253 span{height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center;align-items:center}
+#strip253 small{padding-top:.3em}
+#scenery .wheelFX{z-index:3;isolation:isolate;pointer-events:none}
+#scenery .time253{background-color:#080c16}

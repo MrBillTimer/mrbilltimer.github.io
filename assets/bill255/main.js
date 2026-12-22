@@ -22,7 +22,7 @@
   function refreshLayers(){
     while(layers.length) layers.pop()();
     if(!motion || !fxEnabled) return;
-    const mount = (node,id,kind) => layers.push(window.billLiveFX.mount(node,id,{preview:true,kind}));
+    const mount = (node,id,kind) => layers.push(window.billLiveFX.mount(node,id,kind?{overlay:true,kind}:{preview:true}));
     if(exhibit.open){
       mount($('.spark'),active.id);
       if(mode===1 && active.id!=='newyear') mount(chest,active.id,'chest');
@@ -99,6 +99,7 @@
   }
   function showPreview(index){
     active=cards[index];
+    reel.dataset.cabinet=active.asset;
     $('#sampleTitle').textContent=active.name;
     $('#buy253').href=active.gift.replace('#gift/','#buy/');
     $('#buy253').textContent='В BILL STORE · '+active.price+' ₽';
