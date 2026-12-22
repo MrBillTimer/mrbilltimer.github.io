@@ -187,8 +187,9 @@ dialog .controls{display:flex;justify-content:space-between;padding:11px 15px;al
 @media(max-width:385px){.theme{font-size:12px;padding:11px 7px}.tagline{font-size:14px}.bar a{font-size:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
-#count{color:var(--dim);font-size:14px;margin-top:16px}
-#downloads{font-size:19px;color:#ffaf67}
+#count,#heroCount{color:var(--dim);font-size:14px;margin-top:16px}
+#heroCount{margin:0 0 12px}
+#downloads,#heroDownloads{font-size:19px;color:#ffaf67}
 #bill-consent{position:fixed;z-index:9999;inset:auto auto 18px 18px;width:min(410px,calc(100% - 36px));padding:20px;max-height:80vh;overflow:auto;background:#20130ff7;color:var(--milk);border:1px solid #99502c;border-radius:14px;box-shadow:0 12px 40px #000b}
 #bill-consent h3{font-size:17px;overflow-wrap:anywhere}
 #bill-consent p{font-size:14px;line-height:1.5}
@@ -243,6 +244,7 @@ footer .btn.secondary:hover{color:#ffac59}
 <h1>BILL TIMER <span>PRO</span></h1>
 <p>Продлевай стрим за донаты из Trula и DonationAlerts. <br>Добавь в эфир таймер, сундуки и рулетку.</p>
 <div class="mainactions"><a class="btn" href="https://github.com/MrBillTimer/mrbilltimer.github.io/releases/download/pro-stable-v2.5.8/BILL_TIMER_PRO_Setup_2.5.8.exe"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M1 4L10 2.8V11H1ZM11.5 2.6L23 1V11H11.5ZM1 12.5H10V21.2L1 20ZM11.5 12.5H23V23L11.5 21.4Z"/></svg>Скачать для Windows</a><a href="#store" class="quiet"><svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16l1 13H3L4 8ZM8 10V6a4 4 0 0 1 8 0v4"/></svg> Магазин анимированных тем</a></div>
+<div id="heroCount" hidden title="Все установщики BILL TIMER и BILL TIMER PRO на GitHub, включая бета-версии"><strong id="heroDownloads"></strong> <span id="heroDownloadLabel"></span></div>
 <div class="meta253">Бесплатно <span>•</span> Windows 10 / 11 x64 <span>•</span> <a href="#release">Версия 2.5.8</a></div></div>
 <div class="picker"><button class="see" data-preview="0"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L20 12 7 20Z"/></svg><b>НОВЫЙ ГОД LIVE</b></button><button id="previous" aria-label="Предыдущая тема"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Следующая тема"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div>
 <div class="content">
@@ -455,16 +457,23 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
 </script>
 <script>
 (() => {
- const counter=document.getElementById('count');
+ const counters=[
+  ['count','downloads','downloadLabel'],
+  ['heroCount','heroDownloads','heroDownloadLabel']
+ ];
  const refreshMs=300000;
  const cacheKey='billTimer.allInstallerDownloads.v1';
  const installer=/^bill[_. -]*timer.*setup.*\.exe$/i;
  const plural=new Intl.PluralRules('ru');
  const words={one:'скачивание',few:'скачивания',many:'скачиваний'};
  function show(total){
-  document.getElementById('downloads').textContent=total.toLocaleString('ru-RU');
-  document.getElementById('downloadLabel').textContent=words[plural.select(total)]+' за всё время';
-  counter.hidden=false;
+  const value=total.toLocaleString('ru-RU');
+  const label=words[plural.select(total)]+' за всё время';
+  for(const [container,number,description] of counters){
+   document.getElementById(number).textContent=value;
+   document.getElementById(description).textContent=label;
+   document.getElementById(container).hidden=false;
+  }
  }
  async function countAllDownloads(){
   const seen=new Set();
