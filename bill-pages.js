@@ -3,6 +3,11 @@
 
 (()=>{
 const $=s=>document.getElementById(s);
+function openOBSHelp(){
+ if(location.hash==='#old-obs'&&$('old-obs'))$('old-obs').open=true;
+}
+openOBSHelp();
+window.addEventListener('hashchange',openOBSHelp);
 const toggle=val=>{$('nav').classList.toggle('open',val);$('menu').setAttribute('aria-expanded',val)};
 $('menu').onclick=()=>toggle(!$('nav').classList.contains('open'));
 $('nav').onclick=()=>toggle(false);
@@ -11,7 +16,7 @@ const setSize=big=>{$('full').classList.toggle('large',big);$('enlarge').textCon
 function preview(image,poster){
  const pic=$('picture'),full=$('full');
  pic.toggleAttribute('data-poster',poster);
- pic.setAttribute('aria-label',poster?'13 бесплатных тем':'Пульт эфира');
+ pic.setAttribute('aria-label',image.alt||(poster?'13 бесплатных тем':'Пульт эфира'));
  full.src=image.src;full.alt=image.alt;
  pic.showModal();setSize(!poster&&innerWidth<740);
 }
@@ -31,7 +36,7 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
  ];
  if(!document.getElementById('count')&&!document.getElementById('heroCount')&&!document.getElementById('releaseHistory'))return;
  const refreshMs=300000;
- const cacheKey='billTimer.allInstallerDownloads.v1';
+ const cacheKey='billTimer.allInstallerDownloads.v2';
  const installer=/^bill[_. -]*timer.*setup.*\.exe$/i;
  const plural=new Intl.PluralRules('ru');
  const words={one:'скачивание',few:'скачивания',many:'скачиваний'};
@@ -46,7 +51,7 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
   }
  }
  function releaseCard(release){
-  if(release.draft||release.prerelease||typeof release.tag_name!=='string'||release.tag_name==='pro-stable-v2.5.8')return null;
+  if(release.draft||release.prerelease||typeof release.tag_name!=='string'||release.tag_name==='pro-stable-v2.5.21')return null;
   if(/(?:beta|alpha|test|preview|(?:^|[-_.])rc\d*)/i.test(release.tag_name+' '+(release.name||'')))return null;
   if(!Array.isArray(release.assets)||!release.assets.some(asset=>typeof asset.name==='string'&&installer.test(asset.name)))return null;
   const summary=typeof release.body==='string'?release.body.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s{0,3}#{1,6}\s+/gm,'').replace(/[*`_]/g,'').trim().slice(0,440):'';
