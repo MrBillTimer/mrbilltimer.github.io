@@ -1,0 +1,75 @@
+#streamers .community-grid{gap:20px}
+#streamers .creator-card{
+  grid-template-rows:1fr auto;
+  align-items:center;
+  gap:23px 20px;
+  padding:clamp(20px,2.1vw,30px);
+  border-radius:18px;
+  background:radial-gradient(ellipse at 2% 2%,#ffb13e0c,transparent 58%),linear-gradient(125deg,#1b1c22,#131419);
+  scroll-margin-top:24px;
+}
+#streamers .creator-card:target{border-color:#ffb13ea6}
+#streamers .creator-portrait{
+  grid-row:1;
+  width:clamp(88px,7vw,106px);
+  height:auto;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:17px;
+  background:#101115;
+}
+#streamers .creator-title{display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
+#streamers .creator-meta h3{
+  font-size:clamp(23px,1.9vw,29px);
+  line-height:1.2;
+  margin:0;
+  overflow-wrap:anywhere;
+}
+#streamers .creator-meta p{font-size:15px;margin-top:7px}
+#streamers .on-air:not([hidden]){
+  display:inline-flex;align-items:center;gap:6px;font-size:11px;text-transform:uppercase;
+  color:#ff828b;letter-spacing:.045em;font-weight:700;white-space:nowrap;
+}
+#streamers .on-air::before{content:"";width:7px;height:7px;border-radius:50%;background:#ff4d60;box-shadow:0 0 10px #ff4d6080}
+#streamers .creator-actions{margin:0;gap:10px;width:100%}
+#streamers .creator-actions .community-link{
+  flex:1 1 auto;padding:10px 12px;gap:9px;min-height:50px;margin:0;
+  border:1px solid #ffffff24;border-radius:10px;
+  background:#ffffff06;color:#f9f9fa;white-space:nowrap;
+}
+#streamers .creator-actions .community-link:hover,
+#streamers .creator-actions .community-link:focus-visible{
+  color:#fff;background:#ffffff0f;border-color:#ffc77996;
+}
+#streamers .creator-actions img{width:26px;height:26px;flex:none}
+#streamers .creator-actions img[src$="youtube.svg"]{width:31px;height:26px;object-fit:cover}
+#streamers .join-card{
+  grid-column:1/-1;display:grid;grid-template-columns:auto 1fr auto;
+  align-items:center;gap:18px;padding:23px clamp(20px,2.1vw,30px);
+  border-color:#ffb13e42;background:#ffb13e04;
+}
+#streamers .join-card h3{margin-bottom:3px}
+#streamers .join-card .community-link{margin:0;min-height:46px;padding:10px 18px}
+@media(min-width:761px) and (max-width:1120px),(max-width:560px){
+  #streamers .community-grid{gap:14px}
+  #streamers .creator-card{padding:18px;gap:17px 14px}
+  #streamers .creator-portrait{width:74px;border-radius:13px}
+  #streamers .creator-meta h3{font-size:21px}
+  #streamers .creator-meta p{font-size:14px;margin-top:5px}
+  #streamers .creator-actions{gap:7px}
+  #streamers .creator-actions .community-link{flex:1 1 0;flex-direction:column;gap:4px;padding:9px 3px;font-size:12px}
+}
+@media(max-width:760px){
+  #streamers .join-card{grid-template-columns:auto 1fr;gap:12px 14px;padding:18px}
+  #streamers .join-card>div:nth-child(2){display:contents}
+  #streamers .join-card h3{margin:0}
+  #streamers .join-card p,#streamers .join-card .community-link{grid-column:1/-1}
+}
+@media(max-width:370px){
+  #streamers .creator-card,#streamers .join-card{padding:13px}
+  #streamers .creator-actions .community-link{font-size:11px}
+  #streamers .creator-portrait{width:60px}
+  #streamers .creator-meta h3{font-size:19px}
+  #streamers .creator-meta p{font-size:13px}
+  body[data-page=streamers] header .gift-link span{display:none}
+}
