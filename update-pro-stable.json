@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.6.1",
-  "size": 357293317,
-  "sha256": "5f6349ec9e1879c927a4f1ce8f131eb9928074db8a41546aceaa925c7159dd70",
-  "notes": "BILL TIMER PRO 2.6.1. Из магазина героев убраны персональные заказы. Остальные коллекции, наборы и активация кодов сохранены.",
-  "signature": "NYl7bXHYMNh7k+CqDGuDxGz5oPCPw9u096m3xNkUyIj2i9mTpMKU/fJQaMsTue8Q2caBg/rzY9Gie3XfXEK3DQ=="
+  "version": "2.6.2",
+  "size": 403089434,
+  "sha256": "a1eaa71102a40a3cd3b2f9311a9b1c1f95540af3b2923477c076b19fba769152",
+  "notes": "BILL TIMER PRO 2.6.2. Семь новых анимированных тем, 21 сундук, 7 рулеток, 49 героев и 7 боссов.",
+  "signature": "1cgmUm/FtZt2PjmVym50bD5i0j2i289rBbeQacRZ1RrQnjCqUTGDZ9gH4x/TebNtAUz3FrLrEv2bIKH0NiTZBQ=="
 }
