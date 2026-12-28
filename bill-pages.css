@@ -221,7 +221,7 @@ footer .btn.secondary:hover{color:#ffac59}
 @media(max-width:680px){#billhero .hero-socials{gap:7px;margin-top:15px}#billhero .hero-socials a{flex:1 1 auto;padding:9px 10px}}
 @media(prefers-reduced-motion:reduce){#billhero .hero-socials a{transition:none}#billhero .hero-socials a:hover{transform:none}}
 
-/* VK Видео Live — only visible when the channel reports an active public stream. */
+/* VK Видео Live */
 #billLive[hidden],#billLivePreview[hidden],#billLiveFrame[hidden]{display:none!important}
 #billLive{position:relative;min-width:0;width:min(100%,440px);justify-self:center;align-self:center;overflow:hidden;border:1px solid #ffaf468c;border-radius:14px;background:#10131aee;box-shadow:0 12px 40px #0008;z-index:40;color:#f5f4f3}
 #billLive .live-head,#billLive .live-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 15px}
@@ -233,6 +233,15 @@ footer .btn.secondary:hover{color:#ffac59}
 #billLivePreview{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;background:#080b13;color:white;border:0;cursor:pointer}
 #billLivePreview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.84}
 #billLivePreview .live-play{position:relative;display:grid;place-items:center;z-index:1;width:58px;height:58px;border:1px solid #ffffff54;border-radius:50%;background:#080b12cd;box-shadow:0 4px 20px #0008;transition:background .2s,transform .2s}
+#billLive[data-unknown] .live-state{color:#ffbd66}
+#billLive[data-unknown] .live-state i{display:none}
+#billLivePreview[data-cover]{justify-items:start;padding-left:17%;background:
+ url('assets/btp231-author-photo.webp') right bottom/auto 96% no-repeat,
+ radial-gradient(ellipse at 75% 65%,#ad5d22 0%,transparent 57%),
+ repeating-radial-gradient(circle at 25% 50%,transparent 0 23px,#ffbb681a 24px,transparent 25px 33px),
+ linear-gradient(120deg,#131821,#332119)}
+#billLivePreview[data-cover] .live-play{background:#ffb144;color:#19130d;border-color:#ffc980;box-shadow:0 0 30px #ffae485c}
+#billLivePreview[data-cover]:hover .live-play{background:#ffca74;transform:scale(1.07)}
 #billLivePreview:hover .live-play{background:#ffac41;color:#16100c;transform:scale(1.07)}
 #billLivePreview .live-play svg{width:25px;height:25px;margin-left:3px}
 #billLive iframe{display:block;width:100%;height:100%;border:0}

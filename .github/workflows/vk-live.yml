@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
     paths: ['.github/workflows/vk-live.yml']
+  schedule:
+    - cron: '2-57/5 * * * *'
   workflow_dispatch:
 permissions: {}
 concurrency: vk-live-status
@@ -31,7 +33,9 @@ jobs:
                       data.get('isPublic') is False or data.get('isHidden') is True or
                       data.get('hasAccess') is False):
                       return 'offline'
-                  if data.get('isOnline') is True and data.get('isPublic') is True:
+                  if data.get('isOnline') is True:
+                      if data.get('isPublic') is not True:
+                          return 'offline'
                       return 'live'
               except Exception as error:
                   print(channel, type(error).__name__, getattr(error, 'code', ''))
