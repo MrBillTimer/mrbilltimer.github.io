@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.5.21",
-  "size": 371254177,
-  "sha256": "e82768644f8fcee9394a0449bbc78e29e5d7e2f97bf7c8fbada7e51b7b104b56",
-  "notes": "BILL TIMER PRO 2.5.21. Обновлены 42 модели сундуков и анимация открытия в OBS. В «Оформлении» доступен предпросмотр «Рыбалки». После установки обновите кеш источника «Браузер» в OBS и запустите «Тест сундуков».",
-  "signature": "H32NfuDz1chi00W/t9lyBYdgeaJbE/EpXIfeR85IAjmYkb+hhdhEZadHP5XLLvTmUfpzMUHHCprrFrb8ZSi+Bg=="
+  "version": "2.6.0",
+  "size": 371402775,
+  "sha256": "a10aae120102e9b3bb6037cad581f1a8185b6ac4597c05f3c6fced96824dc5ec",
+  "notes": "BILL TIMER PRO 2.6.0. Герои донатеров, 100 уровней, битвы с боссами, 10 коллекций и регулировка размера. Бесплатные варианты для LIVE — «По теме эфира» и «Зверята». Другие коллекции открываются кодами BILL-LIVE. После установки обновите кеш источников «Браузер» в OBS.",
+  "signature": "uoBTqyKTNGQsD2+8DuofFHW0z13oX2p4USKvcJierVpJn7LTbJ2V7b5nRabffMEjUctl2ZUC1gNG2X48cpZmBg=="
 }

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Герои эфира для OBS · BILL TIMER PRO</title>
+<meta name="description" content="Посмотри 70 героев и 10 боссов для BILL TIMER PRO. Выбери коллекцию для стрима, узнай, как активировать код и подготовить подарок.">
+<meta name="theme-color" content="#0d0e12">
+<link rel="canonical" href="https://mrbilltimer.github.io/heroes.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:title" content="Герои эфира · BILL TIMER PRO">
+<meta property="og:description" content="Герои донатеров, сражения с боссами и подарки для стримеров.">
+<meta property="og:url" content="https://mrbilltimer.github.io/heroes.html">
+<link rel="icon" href="assets/heroes260/icon.ico">
+<link rel="stylesheet" href="assets/heroes260/heroes.css">
+<script defer src="assets/heroes260/hero-products.js"></script>
+<script defer src="assets/heroes260/heroes-catalog.js"></script>
+<script defer src="assets/heroes260/heroes-creatures.js"></script>
+<script defer src="assets/heroes260/heroes-actors.js"></script>
+<script defer src="assets/heroes260/hero-bosses-extra.js"></script>
+<script defer src="assets/heroes260/page.js"></script>
+</head>
+<body id="top" data-page="heroes">
+<header><div class="top"><a class="brand" href="index.html"><svg viewBox="0 0 28 31" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="14" cy="17" r="11.5"/><path d="M14 10v7l5 3M10 1.8h8M14 2v3M22 4l3 3"/></svg><b>BILL TIMER <em>PRO</em></b></a>
+<button id="menu" aria-label="Меню" aria-controls="nav" aria-expanded="false"><svg width="26" height="22" viewBox="0 0 26 22" fill="none" stroke="#ffac59" stroke-width="2"><path d="M1 4h24M1 11h24M1 18h24"/></svg></button>
+
+<nav id="nav" aria-label="Основное меню"><a href="index.html">Главная</a><a href="themes.html">Магазин тем</a><a href="heroes.html" aria-current="page">Герои</a><a href="news.html">Новости</a><a href="tutorials.html">Обучение</a><a href="streamers.html">Стримеры</a><a href="support.html">Поддержка</a></nav>
+<a class="gift-link" href="#gifts" aria-label="Подарить стримеру"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3z M5 12v9h14v-9M12 8v13 M12 8C1 8 5-3 10 4l2 4c11 0 7-11 2-4z"/></svg> <span>Подарить стримеру</span></a></div></header>
+<main>
+<section class="showcase" aria-label="Пример виджета">
+ <div class="wrap stage">
+  <div class="intro">
+   <div class="over">Виджет для OBS Studio</div>
+   <h1>Герои <em>эфира</em></h1>
+   <p>После доната на стриме появляется герой с ником зрителя. Он прыгает по рамкам виджетов, растёт каждые 10 уровней и вместе с командой сражается с боссом.</p>
+   <div class="actions"><a class="btn" href="#collections">Смотреть героев ↓</a><a class="btn clear" href="#bosses">Все боссы</a></div>
+  </div>
+  <div class="scene">
+   <canvas width="1140" height="510" id="sample" aria-label="Три героя с никами и уровнями"></canvas>
+   <div class="controls">
+    <button id="pause" aria-label="Остановить анимацию" title="Остановить анимацию"></button>
+    <button id="prev" aria-label="Предыдущая коллекция">‹</button>
+    <strong id="stageName" aria-live="polite"></strong>
+    <button id="next" aria-label="Следующая коллекция">›</button>
+   </div>
+  </div>
+ </div>
+</section>
+<div class="wrap">
+ <noscript>Включи JavaScript для просмотра персонажей и подготовки заявки. На этой странице нет оплаты.</noscript>
+ <section id="collections">
+  <div class="heading"><h2>Коллекции героев</h2><a href="#activation">Как активировать код ↘</a></div>
+  <p>В активной теме LIVE режим «По теме эфира» и «Зверята» бесплатны. Открой карточку, чтобы рассмотреть героев и узнать их имена.</p>
+  <div class="tools">
+   <div class="filters" role="group" aria-label="Фильтр коллекций">
+    <button data-filter="all" aria-pressed="true">Все 10</button>
+    <button data-filter="free" aria-pressed="false">Бесплатно</button>
+    <button data-filter="code" aria-pressed="false">По коду</button>
+   </div>
+   <span class="notice">Онлайн-оплата закрыта</span>
+  </div>
+  <div class="grid" id="packs"></div>
+ </section>
+ <section id="bosses">
+  <div class="heading"><h2>Боссы</h2><span class="price">199 ₽ за босса</span></div>
+  <p>У каждого свой облик и атака. Отдельный код открывает выбранного босса. Коллекцию героев можно выбрать независимо.</p>
+  <div id="bossList"></div>
+ </section>
+ <section id="bundles">
+  <h2>Наборы и комплекты</h2>
+  <p>В премиум-набор входят семь героев, босс и аура. В каждом комплекте из пяти коллекций — 35 героев без боссов и аур. «Драконы» входят в оба комплекта.</p>
+  <div id="offers" class="grid"></div>
+ </section>
+ <section id="gifts">
+  <div class="giftInfo">
+   <div class="over">Подарок стримеру</div>
+   <h2>Подготовь заявку</h2>
+   <p>Продажи закрыты. Здесь можно только уточнить условия подарка у автора проекта. Сайт не принимает оплату и не отправляет сообщения.</p>
+   <p>Нужен профиль получателя. Пусть стример передаст свой BILL-ID автору лично. Не добавляй ID или код в заявку.</p>
+  </div>
+  <div class="draft">
+   <div class="choices">
+    <label>Категория<select id="category">
+     <option value="collection">Коллекция</option><option value="boss">Босс</option>
+     <option value="premium">Премиум-набор</option><option value="bundle">5 коллекций</option>
+     <option value="custom">Персональный заказ</option>
+    </select></label>
+    <label>Что подарить<select id="product"></select></label>
+   </div>
+   <label>Текст заявки<textarea readonly id="letter" rows="4" spellcheck="false"></textarea></label>
+   <div class="actions"><button class="btn" id="copy">Скопировать заявку</button><a class="btn clear" id="community" href="https://vk.ru/billtimer" target="_blank" rel="noopener noreferrer">Открыть ВК ↗</a></div>
+   <small id="status" role="status">Скопируй текст и отправь его лично в сообщество проекта.</small>
+  </div>
+ </section>
+ <section id="activation">
+  <h2>Как активировать подарок</h2>
+  <p>Для кодов героев нужна BILL TIMER PRO 2.6.0 или новее. Тема LIVE активируется отдельно.</p>
+  <ol>
+   <li><h3>Скопируй BILL-ID</h3>Открой «Оформление» → «Мои темы» → «Код BILL-LIVE» и нажми «Скопировать ID». Используй профиль Windows, в котором будешь стримить.</li>
+   <li><h3>Получи код лично</h3>Автор проекта вручную выдаёт код BILL-LIVE через BILL STORE Owner на твой BILL-ID. Сохрани код и не показывай его в эфире.</li>
+   <li><h3>Включи героев</h3>Вставь код в том же окне и нажми «Активировать без интернета». Выбери коллекцию в «Оформлении» и включи «Герои эфира» в конструкторе виджетов.</li>
+  </ol>
+ </section>
+</div>
+</main>
+<footer class="wrap"><span>© 2026 BILL TIMER PRO · Мистер Билл</span><a href="themes.html">BILL STORE</a><a href="requisites.html">Реквизиты</a><a href="#top">Наверх ↑</a></footer>
+<dialog id="detail" aria-labelledby="detailTitle">
+ <button id="close" aria-label="Закрыть">×</button>
+ <div class="over" id="type"></div><h2 id="detailTitle"></h2>
+ <div id="cast"></div><p id="desc"></p><div id="options" class="actions"></div>
+ <small id="dialogHint"></small>
+</dialog>
+</body></html>
