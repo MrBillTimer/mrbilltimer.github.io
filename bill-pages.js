@@ -37,7 +37,7 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
  ];
  if(!document.getElementById('count')&&!document.getElementById('heroCount')&&!document.getElementById('releaseHistory'))return;
  const refreshMs=300000;
- const cacheKey='billTimer.allInstallerDownloads.v2.6.0';
+ const cacheKey='billTimer.allInstallerDownloads.v2.6.1';
  const installer=/^bill[_. -]*timer.*setup.*\.exe$/i;
  const plural=new Intl.PluralRules('ru');
  const words={one:'скачивание',few:'скачивания',many:'скачиваний'};
@@ -52,7 +52,7 @@ themes.forEach(b=>b.onclick=()=>{themes.forEach(t=>t.setAttribute('aria-pressed'
   }
  }
  function releaseCard(release){
-  if(release.draft||release.prerelease||typeof release.tag_name!=='string'||release.tag_name==='pro-stable-v2.6.0')return null;
+  if(release.draft||release.prerelease||typeof release.tag_name!=='string'||release.tag_name==='pro-stable-v2.6.1')return null;
   if(/(?:beta|alpha|test|preview|(?:^|[-_.])rc\d*)/i.test(release.tag_name+' '+(release.name||'')))return null;
   if(!Array.isArray(release.assets)||!release.assets.some(asset=>typeof asset.name==='string'&&installer.test(asset.name)))return null;
   const summary=typeof release.body==='string'?release.body.replace(/!\[[^\]]*\]\([^)]*\)/g,'').replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/^\s{0,3}#{1,6}\s+/gm,'').replace(/[*`_]/g,'').trim().slice(0,440):'';

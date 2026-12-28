@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.6.0",
-  "size": 371402775,
-  "sha256": "a10aae120102e9b3bb6037cad581f1a8185b6ac4597c05f3c6fced96824dc5ec",
-  "notes": "BILL TIMER PRO 2.6.0. Герои донатеров, 100 уровней, битвы с боссами, 10 коллекций и регулировка размера. Бесплатные варианты для LIVE — «По теме эфира» и «Зверята». Другие коллекции открываются кодами BILL-LIVE. После установки обновите кеш источников «Браузер» в OBS.",
-  "signature": "uoBTqyKTNGQsD2+8DuofFHW0z13oX2p4USKvcJierVpJn7LTbJ2V7b5nRabffMEjUctl2ZUC1gNG2X48cpZmBg=="
+  "version": "2.6.1",
+  "size": 357293317,
+  "sha256": "5f6349ec9e1879c927a4f1ce8f131eb9928074db8a41546aceaa925c7159dd70",
+  "notes": "BILL TIMER PRO 2.6.1. Из магазина героев убраны персональные заказы. Остальные коллекции, наборы и активация кодов сохранены.",
+  "signature": "NYl7bXHYMNh7k+CqDGuDxGz5oPCPw9u096m3xNkUyIj2i9mTpMKU/fJQaMsTue8Q2caBg/rzY9Gie3XfXEK3DQ=="
 }
