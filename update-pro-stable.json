@@ -1,9 +1,9 @@
 {
   "schema": 1,
   "channel": "pro-stable",
-  "version": "2.6.2",
-  "size": 403089434,
-  "sha256": "a1eaa71102a40a3cd3b2f9311a9b1c1f95540af3b2923477c076b19fba769152",
-  "notes": "BILL TIMER PRO 2.6.2. Семь новых анимированных тем, 21 сундук, 7 рулеток, 49 героев и 7 боссов.",
-  "signature": "1cgmUm/FtZt2PjmVym50bD5i0j2i289rBbeQacRZ1RrQnjCqUTGDZ9gH4x/TebNtAUz3FrLrEv2bIKH0NiTZBQ=="
+  "version": "2.6.4",
+  "size": 402995274,
+  "sha256": "80e6d3824901899d7f7806aa8f6f07d999b9806400c78e4cf95b5e1747c1fc9d",
+  "notes": "BILL TIMER PRO 2.6.4. FISHING LIVE — три ящика со снастями, семь героев и босс «Сом-гигант». В восьми темах LIVE работает горизонтальная рулетка с пятью секторами. Семь тем, доступных для теста в 2.6.2, теперь требуют активации по коду. У каждой темы свой код. Предпросмотр остаётся бесплатным.",
+  "signature": "C37nOzVxUXzdKHXS5hXzxgRcy5/7nSJxzDOqGHY5pI6dlKFZK+p/ZIo1Te+o27YQfzz/BwPVWAgVeoV0gxY8BA=="
 }
