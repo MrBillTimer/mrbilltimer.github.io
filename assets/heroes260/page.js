@@ -11,7 +11,7 @@
  const byPack=id=>packs.find(p=>p.id===id);
  const tone={medieval:'#c9abff',cyberpunk:'#68efff',crew:'#bae38d',pirates:'#ffbc6b',samurai:'#ff8eb2',
   animals:'#ffd17c',dragons:'#ff8b67',undead:'#c5a1ff',fishing:'#55eed6',holidays:'#79f0ba'};
- const prices=item=>(item.kind==='custom'?'от ':'')+item.price+' ₽';
+ const prices=item=>item.price+' ₽';
  const short=item=>item.name.split(' · ').at(-1);
  const menu=open=>{$('nav').classList.toggle('show',open);$('menu').setAttribute('aria-expanded',String(open))};
  $('menu').onclick=()=>menu(!$('nav').classList.contains('show'));
@@ -83,19 +83,15 @@
   if(modalPaint)modalPaint(ms/1000);else if(inView)paintStage(ms/1000);
  }
  requestAnimationFrame(animate);
- const custom={kind:'custom',id:'custom',name:'Персональный герой',price:1500};
- const offers=[...products,custom];
  function category(id){
-  const opts=offers.filter(p=>p.kind===$('category').value);
+  const opts=products.filter(p=>p.kind===$('category').value);
   $('product').replaceChildren(...opts.map(p=>new Option(short(p)+' · '+prices(p),p.id)));
   if(id)$('product').value=id;
   draft();
  }
  function draft(){
-  const item=offers.find(p=>p.id===$('product').value);
-  const text=item.kind==='custom'?'Здравствуйте! Хочу заказать персонального героя для стримера. Подскажите, какие материалы нужны, сколько это будет стоить и какие возможны сроки?':
-   'Здравствуйте! Хочу подарить стримеру «'+item.name+'». Подскажите, когда это будет возможно и как оформить подарок? BILL-ID получателя передадим лично.';
-  $('letter').value=text;
+  const item=get($('product').value);
+  $('letter').value='Здравствуйте! Хочу подарить стримеру «'+item.name+'». Подскажите, когда это будет возможно и как оформить подарок? BILL-ID получателя передадим лично.';
   $('status').textContent='Скопируй текст и отправь его лично в сообщество проекта.';
  }
  $('category').onchange=()=>category();$('product').onchange=draft;category();
@@ -172,5 +168,4 @@
  }
  for(const p of products.filter(p=>p.kind==='bundle'))offer(short(p),p.packs.map(id=>byPack(id).name).join(' · '),p,'#ffbf6a');
  offer('Премиум-набор','Коллекция, босс и аура. Выбери один из девяти наборов в заявке.',get('premium-medieval'),'#ba9eff');
- offer('Персональный герой','Автор создаст героя по твоему описанию. Детали и сроки обсудите лично.',custom,'#78d8cd');
 })();
