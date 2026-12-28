@@ -2,7 +2,9 @@
 (() => {
   'use strict';
   const actions = 'https://api.github.com/repos/MrBillTimer/mrbilltimer.github.io/actions/';
-  const maxAge = 12 * 60_000;
+  const card = document.getElementById('billLive');
+  // The home player needs a fresh result. Limit fallback to one scheduled check.
+  const maxAge = (card ? 5 : 12) * 60_000;
   const cacheKey = 'bill-vk-status-v1';
   const channels = ['mrbill', 'den_kam'];
   const recent = time => Number.isFinite(time) && time <= Date.now() + 30_000 && Date.now() - time < maxAge;
@@ -31,7 +33,9 @@
 
   // Read only the public check results. No credentials, video URLs or titles in the backup.
   let saved = null, inFlight = null, retryAt = 0;
-  try { saved = JSON.parse(sessionStorage.getItem(cacheKey)); } catch {}
+  if (!card) {
+    try { saved = JSON.parse(sessionStorage.getItem(cacheKey)); } catch {}
+  }
   async function readChecks() {
     const result = await json(actions + 'workflows/vk-live.yml/runs?branch=main&status=success&per_page=1');
     const run = result?.workflow_runs?.[0];
@@ -89,7 +93,10 @@
         } catch {
           const other = await backup(channel);
           // A cached result must never undo a newer offline/private response.
-          if (other && other.time > lastDirect && (!previous || other.time > previous.time)) previous = other;
+          if (card) {
+            // A previous direct positive is not evidence that the broadcast is still on.
+            previous = other && other.time > lastDirect ? other : null;
+          } else if (other && other.time > lastDirect && (!previous || other.time > previous.time)) previous = other;
         }
         if (previous && (!recent(previous.time) ||
             (previous.direct && previous.live && Date.now() - previous.time >= 90_000))) {
@@ -114,10 +121,8 @@
     if (channel) watch(channel, status => { badge.hidden = !status?.live; });
   }
 
-  const card = document.getElementById('billLive');
   if (!card) return;
   const hero = document.getElementById('billhero');
-  const label = document.getElementById('billLiveState');
   const frame = document.getElementById('billLiveFrame');
   const preview = document.getElementById('billLivePreview');
   const image = document.getElementById('billLiveImage');
@@ -140,24 +145,33 @@
     frame.src = 'https://live.vkvideo.ru/app/embed/mrbill?autoplay=true';
   });
 
+  let expiry;
+  function hidePlayer() {
+    clearTimeout(expiry);
+    card.hidden = true;
+    hero.classList.remove('has-live');
+    frame.removeAttribute('src');
+    frame.hidden = true;
+    preview.hidden = false;
+    cover();
+    image.removeAttribute('src');
+    title.hidden = true;
+    title.textContent = title.title = '';
+  }
+  window.addEventListener('offline', hidePlayer);
+  window.addEventListener('pagehide', hidePlayer);
+
   watch('mrbill', status => {
-    const offline = status?.live === false;
-    card.hidden = offline;
-    hero.classList.toggle('has-live', !offline);
-    if (offline) {
-      frame.removeAttribute('src');
-      frame.hidden = true;
-      preview.hidden = false;
-      cover();
-      image.removeAttribute('src');
-      title.textContent = '';
+    if (status?.live !== true || !recent(status.time) || window.navigator?.onLine === false) {
+      hidePlayer();
       return;
     }
-    // When neither source can confirm the status, VK can still play on demand.
-    card.toggleAttribute('data-unknown', !status);
-    label.textContent = status ? 'В ЭФИРЕ' : 'КАНАЛ';
-    preview.setAttribute('aria-label', status ? 'Воспроизвести прямую трансляцию' : 'Открыть плеер Mr. Bill');
-    const info = status?.info;
+    // Stop playback even if polling pauses while the tab is in the background.
+    clearTimeout(expiry);
+    expiry = setTimeout(hidePlayer, status.time + (status.direct ? 60_000 : maxAge) - Date.now());
+    card.hidden = false;
+    hero.classList.add('has-live');
+    const info = status.info;
     const name = typeof info?.title === 'string' ? info.title.trim() : '';
     title.hidden = !name;
     title.textContent = title.title = name;
