@@ -1,0 +1,56 @@
+name: VK Live public status
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/vk-live.yml']
+  workflow_dispatch:
+permissions: {}
+concurrency: vk-live-status
+jobs:
+  status:
+    name: Public stream availability
+    if: github.repository == 'MrBillTimer/mrbilltimer.github.io' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Check public VK streams
+        id: vk
+        shell: python
+        run: |
+          import json, os, urllib.request
+
+          def status(channel):
+              url = 'https://api.live.vkvideo.ru/v1/blog/' + channel + '/public_video_stream'
+              req = urllib.request.Request(url, headers={'Accept': 'application/json'})
+              try:
+                  with urllib.request.urlopen(req, timeout=8) as response:
+                      data = json.loads(response.read(524288))
+                  if data is None:
+                      return 'offline'
+                  if (data.get('isOnline') is False or data.get('isEnded') is True or
+                      data.get('isPublic') is False or data.get('isHidden') is True or
+                      data.get('hasAccess') is False):
+                      return 'offline'
+                  if data.get('isOnline') is True and data.get('isPublic') is True:
+                      return 'live'
+              except Exception as error:
+                  print(channel, type(error).__name__, getattr(error, 'code', ''))
+              return 'unknown'
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as out:
+              for channel in ('mrbill', 'den_kam'):
+                  state = status(channel)
+                  print(channel, state)
+                  print(channel + '=' + state, file=out)
+      - name: mrbill live
+        if: steps.vk.outputs.mrbill == 'live'
+        run: echo live
+      - name: mrbill offline
+        if: steps.vk.outputs.mrbill == 'offline'
+        run: echo offline
+      - name: den_kam live
+        if: steps.vk.outputs.den_kam == 'live'
+        run: echo live
+      - name: den_kam offline
+        if: steps.vk.outputs.den_kam == 'offline'
+        run: echo offline
