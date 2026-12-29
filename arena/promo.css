@@ -1,0 +1,47 @@
+/* BILL ARENA · game entry on BILL TIMER PRO */
+body #nav a.arena-link{color:#ffbf62;letter-spacing:0}
+body #nav a.arena-link:hover{color:#ffde9e}
+@media(min-width:1061px) and (max-width:1320px){
+  body[data-page] #nav{gap:3px}
+  body[data-page] #nav a{font-size:13px;padding:7px 5px}
+}
+@media(min-width:1101px) and (max-width:1310px){
+  header .top #nav{gap:9px}
+  header .top #nav a{font-size:13px;padding-inline:3px}
+  body[data-page] header .top #nav{gap:5px}
+}
+#bill-arena{position:relative;isolation:isolate;border-radius:20px;overflow:hidden;border:1px solid #665038;background:#0f111c;color:#fff4df;display:flex;flex-direction:column;margin:clamp(22px,3vw,46px) 0 0;padding:0;scroll-margin-top:94px}
+#bill-arena .island{position:absolute;inset:0 0 0 auto;width:73%;height:100%;object-fit:cover;object-position:56% 55%;z-index:-3}
+#bill-arena:before{content:'';position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,#0f1019 27%,#0f1019e8 37%,#0f1019b3 48%,transparent 69%),linear-gradient(0deg,#0d0e17 0%,transparent 42%)}
+#bill-arena .island-intro{padding:clamp(26px,3.8vw,56px);width:min(57%,700px);text-align:left}
+#bill-arena h2{color:#fff7e8;margin:15px 0 12px;font:700 clamp(38px,4.6vw,72px)/1.12 Georgia,serif;letter-spacing:-.05em}
+#bill-arena h2 span{color:#ffbf57}
+#bill-arena h2 img{display:inline-block;width:.98em;height:1.04em;vertical-align:-.15em;margin-right:.19em}
+#bill-arena .arena-kicker{display:flex;gap:9px;align-items:center;font-size:.81rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:#ffcb7a}
+#bill-arena .arena-kicker:before{content:'';width:7px;height:7px;border-radius:50%;background:#76eab0;box-shadow:0 0 13px #40ff9b99}
+#bill-arena p{color:#e0e0e6;margin:0;font:400 clamp(1rem,1.22vw,1.12rem)/1.55 Inter,Arial,sans-serif;max-width:500px;text-wrap:pretty}
+#bill-arena .play-now,#bill-arena .mode-link{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:12px 26px;background:linear-gradient(110deg,#ffcc68,#ffa130);border-radius:8px;color:#190e08;font:700 1rem Inter,Arial,sans-serif;text-decoration:none;margin-top:22px}
+#bill-arena .play-now:hover,#bill-arena .mode-link:hover{filter:brightness(1.11)}
+#bill-arena .soon-line{display:flex;align-items:center;gap:22px;padding:24px clamp(26px,3.8vw,56px);background:#12121bf5;border-top:1px solid #facc8047}
+#bill-arena .soon-line>div{flex:1}
+#bill-arena h3{margin:0 0 9px;display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:clamp(1.25rem,2vw,1.6rem);color:#fff3dc;line-height:1.25}
+#bill-arena h3 span{color:#ffcc7c;font:700 .82rem/1.45 Inter,Arial,sans-serif;border:1px solid #785126;background:#362416;border-radius:20px;padding:4px 12px;white-space:nowrap;letter-spacing:0}
+#bill-arena .soon-line p{font-size:1rem;max-width:850px;color:#d4d1d6}
+#bill-arena .mode-link{background:#24232d;color:#ffcc81;white-space:nowrap;border:1px solid #806346;margin:0;padding:12px 19px}
+#bill-arena .mode-link svg{width:18px;height:18px}
+#bill-arena a:focus-visible{outline:3px solid #96dfff;outline-offset:3px}
+body[data-page="streamers"] #bill-arena{margin-bottom:35px}
+@media(max-width:850px){
+ #bill-arena .island-intro{width:67%}
+ #bill-arena:before{background:linear-gradient(90deg,#0f1019 28%,#0f1019ca 55%,#0f101926 85%),linear-gradient(0deg,#0d0e17 10%,transparent 50%)}
+ #bill-arena .soon-line{align-items:flex-start;flex-direction:column;gap:14px}
+}
+@media(max-width:640px){
+ #bill-arena .island{width:100%;height:clamp(200px,57vw,295px);inset:0 0 auto;object-position:50% 43%}
+ #bill-arena:before{height:clamp(200px,57vw,295px);background:linear-gradient(0deg,#0f111c 0%,#0f111c45 30%,transparent 57%)}
+ #bill-arena .island-intro{width:100%;padding:clamp(181px,51vw,265px) 19px 24px}
+ #bill-arena .soon-line{padding:21px 19px}
+ #bill-arena .arena-kicker{font-size:.72rem;letter-spacing:.055em}
+ #bill-arena h2{font-size:clamp(28px,8.5vw,47px);margin:12px 0}
+ #bill-arena .play-now,#bill-arena .mode-link{width:100%}
+}

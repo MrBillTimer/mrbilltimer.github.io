@@ -1,0 +1,180 @@
+body{--paper:linear-gradient(140deg,#241c22f7,#12101bf7 72%);--cream:#fff0d6;--teal:#7ce6d0}
+body:not([data-tab=lobby]) .land{background:radial-gradient(ellipse at 42% 0%,#4a2d24bf,transparent 65%),linear-gradient(#17131bea,#0a0a13f7),url(realm.webp) center/cover}
+body[data-tab=world] #sparks{display:none}
+.top{max-width:1640px;padding-inline:clamp(16px,3.8vw,78px)}
+nav{gap:clamp(19px,2.4vw,47px);margin:0}nav button{font-size:.92rem;gap:6px;color:#e3d6c6}
+nav button svg{flex-shrink:0}#qnum{background:#ffbf56;color:#301813;padding:2px 6px;border-radius:20px;position:absolute;top:11px;right:-13px;font-size:.75rem}
+.quest-page{margin:auto;flex:1;align-content:center;width:min(93%,1460px,174vh);padding:22px 0}
+#world{max-width:min(1460px,104vh + 360px)}
+#camp,#jobs{max-width:1150px}
+.quest-top,.wallet,.icrow,.reward,.world-grid,.orders,.choose,.player,.team-line,.xp-info>div,.foe-row,.won-banner,.who,.picks,.forge-title,.equip,.task,.subt,.my-total b,.foe-card,.quest-link{display:flex;align-items:center;gap:10px}
+.quest-top,.xp-info>div,.subt{justify-content:space-between}
+.quest-top{margin:0 auto 20px}
+.quest-top h1{font-size:clamp(1.7rem,2.5vw,2.6rem);text-transform:none;letter-spacing:-.03em;margin:4px 0 0;filter:none;line-height:1.12}
+.kicker,.subt small{text-transform:uppercase;letter-spacing:.13em;color:var(--gold);font-size:.76rem;font-weight:bold}
+.wallet{gap:12px}.wallet .icrow{border:1px solid var(--line);border-radius:8px;background:#100e18aa;padding:5px 14px 5px 10px;font-weight:bold;font-variant-numeric:tabular-nums;gap:9px}
+.icrow{white-space:nowrap;gap:6px}.icrow svg,.choose svg,.task>svg,.equip>svg{flex-shrink:0}
+.world-grid{align-items:stretch;gap:22px}.atlas{isolation:isolate;position:relative;flex:1;min-width:0;align-self:center;aspect-ratio:3/2;box-shadow:0 10px 60px #06050cba,inset 0 0 50px #18101e;border-radius:18px;border:2px solid #d5a25c;overflow:hidden;background:#32383e}
+.atlas img,.routes{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.atlas img{object-fit:cover;z-index:-3}
+.atlas:before{content:'';position:absolute;inset:0;z-index:-1;box-shadow:inset 0 0 60px #150f2599,inset 0 0 6px #29182d}
+.routes{z-index:-2}
+.pin{position:absolute;width:46px;height:46px;transform:translate(-50%,-50%);display:grid;place-items:center;filter:drop-shadow(0 3px 4px #0e061997)}
+.pin:enabled:active{transform:translate(-50%,-50%) scale(.97)}.pin:enabled:hover{filter:drop-shadow(0 0 9px #fff1a4);z-index:3}
+.pin-btn{display:grid;place-items:center;border:2px solid #fbcd7e;width:44px;height:44px;background:linear-gradient(#6f411f,#351b15);color:#fffde6;border-radius:100%;box-shadow:0 0 0 2px #411c19,0 6px 13px #10090570,inset 0 1px 5px #ffcd8b85}
+.pin.locked .pin-btn{background:linear-gradient(#50404b,#16111e);width:32px;height:32px;border-color:#d6c1a3}
+.pin.won .pin-btn{background:linear-gradient(#28786b,#143639);color:#9dfbe0}
+.pin.active{z-index:2}.pin.active .pin-btn{outline:2px solid #ffedc5;outline-offset:4px;box-shadow:0 0 18px 6px #ffae21,inset 0 0 3px #ffd663}
+.pin.active:before{position:absolute;content:'';top:-23px;clip-path:polygon(0 0,50% 25%,100% 0,50% 100%);background:linear-gradient(white,#ffb631);width:26px;height:18px;animation:bob 1.65s ease infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.pname{position:absolute;top:calc(100% + 6px);padding:4px 10px 5px;background:#14121bf2;border:1px solid #dcb985ad;color:#fff4d8;border-radius:6px;font-weight:bold;white-space:nowrap;font-size:.84rem;line-height:1.1}
+.pin.locked .pname{top:calc(100% - 3px)}.pin.active .pname{background:#ffd17d;color:#321b11;border-color:#fff1b1;top:calc(100% + 8px)}
+.mark-stars{display:flex;color:#655563;font:1.18rem/1.1 Arial;letter-spacing:1px;justify-content:center}
+.mark-stars .lit{color:#ffcb54;text-shadow:0 0 10px #ec832848}.pin .mark-stars{font-size:.8rem;margin-top:3px}.pin.active .mark-stars .lit{color:#9f4711}
+.orders{flex:0 0 clamp(295px,25.5vw,355px);flex-direction:column;justify-content:center;align-items:stretch;gap:14px}
+.whom,.profile-box,.now,.champ,.forge,.task,.won-banner,.my-total{background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px #0301094a}
+.whom,.profile-box,.now{padding:clamp(14px,1.35vw,23px)}
+.quest-page h3{margin:0;font:700 1.32rem Banner;color:var(--cream)}
+.camp-clans{display:grid;gap:8px;margin-top:14px}.choose{width:100%;padding:5px 12px 5px 9px;border-radius:9px;border:1px solid #86788a69;background:#14111b;text-align:left;gap:11px}
+.choose span{display:grid;gap:2px}.choose b{font-size:1rem}.choose small,.player-name small,.equip small{display:block;color:#dbced3;font-size:.83rem}
+.choose .picked{margin-left:auto;width:17px;height:17px;border-radius:50%;border:1px solid #867c82}
+.choose[aria-pressed=true]{color:#ffdb91;border-color:#ffc86e;background:linear-gradient(110deg,#5b301d,#281a1c)}
+.choose.den[aria-pressed=true]{color:#a1e4ff; border-color:#6bcfff;background:linear-gradient(110deg,#1c3e66,#1c1f30)}
+.choose[aria-pressed=true] .picked{background:currentColor;border:2px solid currentColor;box-shadow:inset 0 0 0 3px #251420}
+.foe-row,.foe-card{gap:12px;margin:6px 0;justify-content:flex-start}.foe-row canvas,.foe-card canvas{filter:drop-shadow(0 3px 13px #45cafa28)}
+.foe-row canvas{max-width:34%;height:auto}.foe-row b{font-size:.98rem}.foe-row .mark-stars{justify-content:start;margin-top:4px}
+.now h3{margin-top:5px}
+.now p,.forge p,.champ>small,.task p,.won-banner p,.my-total p{font-size:.9rem;line-height:1.45;color:#d9cfd2}
+.reward{gap:16px;font-weight:700;font-size:.94rem;margin:14px 0;color:var(--gold);flex-wrap:wrap}
+.reward .icrow:first-child:has(+.icrow){color:#9cecff}
+.now .primary,.forge .primary{width:100%;margin-top:14px}.now .primary{min-height:48px;padding:12px}
+.profile-box{padding-block:14px}.player{width:100%;text-align:left}.player>svg,.team-line>b{margin-left:auto;color:var(--gold)}
+.player-name{min-width:0}.player-name strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.player-name small{margin-top:4px}
+.avatar{display:block;width:68px;height:auto;aspect-ratio:1;border-radius:9px;background:linear-gradient(145deg,#573322,#181019);border:1px solid #9a7245}
+.avatar.sm{width:53px}.player .avatar{width:52px}
+.xp-info{width:100%;font-size:.85rem;color:#c5f9ef;margin:10px 0}.xp-info span{font-size:.8rem;color:#e0d7d4}
+.trail{height:6px;background:#030305;border-radius:12px;margin-top:6px;overflow:hidden}.trail i{display:block;height:100%;border-radius:12px;background:linear-gradient(90deg,#17a899,#8fffdb)}
+.team-line{width:100%;gap:8px;font-weight:bold;font-size:.9rem;border-top:1px solid #ffffff25;padding-top:8px}
+.quest-link{justify-content:center;font-size:.94rem;font-weight:bold;color:#ffe1a3;background:#28202bc2;padding:7px;border:1px solid var(--line);border-radius:9px}
+.quest-link svg{width:28px;height:28px}
+.my-total{text-align:center;padding:11px}.my-total b{justify-content:center;margin-bottom:4px}.my-total p{color:var(--gold)}
+#inside .compact{margin:8px 0 13px}#inside .hint{font-size:.85rem}
+#inside .foe-card{justify-content:center;margin:10px auto}#inside .foe-card b{font:700 1.24rem Banner;color:var(--gold)}.foe-card canvas{max-width:40%;height:auto}
+.who{border-block:1px solid var(--line);padding:10px 0;font-size:.9rem}.who .edit{color:#ffcb76;font-size:.87rem;margin-left:auto}
+.goals{list-style:none;padding:0;line-height:1.8;font-size:.96rem}.goals li{display:flex;align-items:baseline;gap:9px}.goals i{color:#a3938b}.goals .earned i{color:var(--gold)}
+#inside .reward{justify-content:center}#inside .reward svg{width:25px}#inside .quiet{display:block;margin:14px auto;color:var(--gold)}
+.won-stars .mark-stars{font-size:3rem;margin-bottom:12px}
+.plaques{text-align:center;line-height:1.6;color:var(--teal);font-size:.97rem}
+.won-banner{margin-top:14px;padding:15px}
+.char-setup{padding:16px 0 0}.picks{flex-wrap:wrap;justify-content:center;gap:12px}.choice{position:relative;border-radius:10px}
+.choice[aria-pressed=true]{outline:2px solid #ffd78a;outline-offset:2px;box-shadow:0 0 18px #ee9d3e40}.choice[aria-pressed=true] canvas{background:linear-gradient(45deg,#d47d37,#543228)}
+.choice i{display:grid;position:absolute;inset:0;place-items:center;background:#171421ac;border-radius:10px}
+#ability{margin:13px 0;color:#ffdd97!important}
+.camp-grid,.jobs-grid{display:grid;grid-template-columns:1fr 1.12fr;gap:22px}
+.champ,.forge{padding:24px}
+.champ{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 35%,#482a1d99,#18131b 68%),url(realm.webp) right center/cover}
+.pedestal{position:relative;isolation:isolate}
+.pedestal:after{content:'';position:absolute;inset:82% 9% 1%;border:2px solid #e3a650;border-radius:100%;background:#542819;box-shadow:0 0 32px #ff9a2159,inset 0 0 12px #f7a444;z-index:-1}
+#bigHero{display:block;max-height:230px;width:min(250px,72vw);height:auto}
+.char-label{margin:10px auto}.char-label span{display:block;color:var(--gold);margin-top:4px;font-size:.9rem}
+.champ .picks{width:min(100%,302px);display:grid;grid-template-columns:repeat(4,1fr);margin:14px 0}.champ .choice canvas{width:100%}.champ>small{max-width:320px}
+.forge-title{padding-bottom:15px;gap:16px}.forge p{margin:5px 0}
+.equip{padding:16px 0;border-top:1px solid #ffffff1f}.equip>div{flex:1}.equip small{margin-top:5px}.equip .buy,.take,.go-progress{background:#3b2a1c;color:var(--gold);font-weight:bold;font-size:.9rem;border:1px solid #ab753a;border-radius:8px;padding:9px 14px}
+.buy:disabled{opacity:.52}
+.jobs-grid{grid-template-columns:1fr 1fr}.subt{margin:4px 0 15px}.task{padding:15px;margin-bottom:11px;display:grid;grid-template-columns:auto 1fr auto;gap:5px 14px}
+.task-loot{grid-area:2/2}.task .reward{margin:2px auto 0;font-size:.86rem}.task .reward svg{width:20px;height:20px}
+.task h4{margin:0 0 4px;font-size:1rem}.task p{font-size:.89rem}.task .trail{height:4px}
+.task>:first-child{grid-row:1/3}.task>:last-child{grid-column:3;grid-row:1/3;min-height:42px}
+.task.finished{opacity:.75}.task.finished .task-loot,.task.finished>svg:last-child{font-size:.82rem;color:#a1fbce}
+.take{color:#351605;background:#ffca6c;border-color:#ffeab3}.go-progress{background:#14111a;border-color:var(--line)}
+#toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);width:max-content;max-width:94vw;background:#21202c;color:#ffe089;padding:15px 20px;border-radius:10px;border:1px solid #d8b274;box-shadow:0 10px 48px #000b;z-index:40;font-weight:bold;text-align:center;pointer-events:none}
+#skins{flex-wrap:wrap;max-width:370px;padding:4px}.skin{width:clamp(48px,6.1vh,70px);height:auto}
+@media(min-width:1000px) and (max-height:810px){
+ .quest-page{padding:14px 0}.quest-top{margin-bottom:13px}.quest-top h1{font-size:1.85rem}.whom,.now,.profile-box{padding:13px 16px}.reward{margin:8px 0}.orders{gap:10px}.choose svg{width:40px;height:40px}.foe-row canvas{max-width:72px}.now p{font-size:.88rem}
+}
+@media(max-width:1130px){
+ .top{padding:0 18px}nav{gap:18px}nav button{font-size:.85rem}#brand{font-size:1.04rem;gap:4px}.tools{gap:6px}
+ .world-grid{gap:14px}.orders{flex-basis:282px}.quest-page{width:95%}.pname{font-size:.77rem}
+}
+@media(max-width:980px){
+ header{height:108px}.top{height:auto;display:grid;padding:0 3%;grid-template-columns:1fr auto;grid-template-rows:55px 53px}
+ #brand{justify-self:start}#mark svg{height:42px;width:42px}.tools{grid-area:1/2}
+ nav{grid-row:2;grid-column:1/3;display:flex;width:100%;justify-content:space-around;gap:0}
+ nav button{gap:6px}#qnum{top:0;right:-10px}
+ .world-grid{display:block}.atlas{width:100%}
+ #world{max-width:805px}.orders{display:grid;grid-template-columns:1fr 1.2fr;margin-top:14px;align-items:start}
+ .now{grid-column:2;grid-row:1/3}.quest-link{grid-column:1}.quest-page{width:93%}
+ .jobs-grid,.camp-grid{grid-template-columns:1fr;gap:12px}#camp,#jobs{max-width:620px}
+ .equip{padding:11px 0}.champ{display:grid;grid-template-columns:1fr 1.12fr;gap:4px 14px}.champ .pedestal{grid-column:1;grid-row:1/4}.champ #bigHero{width:100%}.champ .picks{margin:5px auto;gap:8px}.champ>small{grid-column:1/3;padding-top:10px}
+ .champ .xp-info{margin:5px 0}
+}
+@media(max-width:680px){
+ nav button{font-size:clamp(.65rem,2.8vw,.84rem);flex-direction:column;gap:4px;min-width:15%;letter-spacing:-.015em}nav button svg{height:21px;width:21px}
+ .quest-page{padding:16px 0 8px}.quest-top{margin-bottom:13px}.quest-top h1{font-size:clamp(1.15rem,4.9vw,1.92rem);letter-spacing:-.035em}
+ .kicker{font-size:.65rem;letter-spacing:.09em}.wallet{gap:3px}.wallet .icrow{gap:3px;font-size:.77rem;padding:4px 5px;border:none;background:none}.wallet svg{width:20px;height:20px}
+ .pin .pname{display:none}.pin.active .pname{display:block;font-size:.68rem;top:calc(100% - 1px);padding:3px 5px}.pin .mark-stars{display:none}.pin{width:39px;height:39px}
+ .pin .pin-btn{height:32px;width:32px}.pin-btn svg{width:18px;height:18px}.pin.locked .pin-btn{width:25px;height:25px}.pin.locked .pin-btn svg{width:13px}
+ .pin.active .pin-btn{outline-offset:2px}.pin.active:before{width:18px;height:12px;top:-13px}
+ .pin:nth-last-child(6) .pname{top:auto;bottom:107%}.pin:nth-last-child(6):before{display:none}
+ .atlas{border-radius:12px}.orders{display:flex;gap:10px;margin-top:12px;align-items:stretch}
+ .orders section,.profile-box{padding:12px}.whom h3{font-size:1.08rem}
+ .camp-clans{grid-template-columns:1fr 1fr;gap:7px;margin-top:8px}.choose{gap:5px;padding:6px}.choose svg{width:34px;height:34px}
+ .choose b{font-size:.9rem}.choose small{font-size:.69rem}.choose .picked{display:none}.camp-clans.compact .choose{padding:7px;gap:5px}
+ .now{display:grid;grid-template-columns:1fr 92px;gap:7px}.now h3{font-size:1.18rem}.now .kicker{margin-bottom:5px}
+ .now .foe-row{display:contents}.foe-row canvas{grid-column:2;grid-row:1/3;max-width:100%}.foe-row>div{display:flex;align-items:center;gap:12px}
+ .foe-row b{font-size:.86rem}.foe-row .mark-stars{font-size:1rem}.now p,.now .reward,.now .primary{grid-column:1/3;margin:0}
+ .now .primary{margin-top:3px;padding:10px;min-height:44px}.now p{font-size:.85rem}
+ .profile-box{display:grid;grid-template-columns:1fr 1fr;gap:5px 13px}.player .avatar{width:43px}.player-name{font-size:.94rem}.player-name small{font-size:.75rem}.team-line{grid-column:1/3;padding-top:4px;font-size:.84rem}.player>svg{display:none}
+ .team-line svg{width:28px;height:28px}.xp-info{margin:3px auto}.player{gap:7px;min-width:0}
+ .choice .avatar{width:clamp(43px,14vw,64px)}.picks{gap:9px}#ability{font-size:.9rem}
+ .skin{width:clamp(34px,10.5vw,48px)}
+ .champ,.forge{padding:14px}.champ{grid-template-columns:38% 1fr;gap:3px 12px}.champ .char-label{margin:0}.char-label h3{font-size:1.12rem}.char-label span{font-size:.81rem}
+ .equip{gap:7px}.equip>svg{width:40px;height:40px}.equip strong{font-size:.94rem}.equip small{font-size:.76rem}
+ .equip .buy,.take,.go-progress{padding:8px 10px;font-size:.84rem}.forge-title{gap:10px}
+ .task{padding:12px;gap:6px 10px}.task>svg:first-child{width:34px}.task .reward{gap:8px}
+ .task h4{font-size:.95rem}.task p{font-size:.84rem}.subt h3{font-size:1.18rem}
+}
+@media(max-width:380px){.choose small{font-size:.61rem}.camp-clans.compact .choose svg{width:25px}.wallet .icrow{font-size:.69rem}.task{gap:5px}.task .reward{gap:4px}.task>svg:first-child{width:29px}.wallet .icrow{padding:3px}.pin.active .pname{max-width:86px}.quest-page{width:94%}.quest-top{gap:3px}.champ .picks{gap:6px}.foe-row>div{gap:4px}}
+@media(prefers-reduced-motion:reduce){.pin:before{animation:none!important}}
+/* Solo campaign and the public preview of monthly play */
+.whom .picks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:290px;margin:auto}
+.whom .choice .avatar{width:100%;height:auto}.whom h3{text-align:center;margin:10px 0 0}.whom .hero-hint{margin:5px 0 0;text-align:center;color:#ecd3ac;font-size:.88rem}
+.orders .quest-link{gap:7px;min-height:44px}
+footer{align-items:center}footer a{color:var(--gold);text-decoration:none;font-weight:bold;flex-shrink:0;padding-block:6px}footer a:hover{text-decoration:underline}#saveNote{text-align:right}
+#lobby .stage{display:block;width:min(94%,440px)}
+#skins{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:fit-content;max-width:100%}
+#skins .skin{width:clamp(48px,min(14vw,7.3vh),73px);height:auto}
+body[data-tab=soon] .land{background:linear-gradient(180deg,#0c09142b,#100c16b3 30%,#100c16ef 62%,#0b0910 96%),url(realm.webp) center 38%/cover}
+#soon{width:min(92%,1090px);margin:auto;text-align:center;padding:clamp(26px,4vh,58px) 0}
+#soon h1{font-size:clamp(2rem,min(6vw,7vh),5.1rem);margin:.2em 0;letter-spacing:-.04em}
+#soon .over{color:#ffdc91;letter-spacing:.14em;text-shadow:0 2px 6px black}
+.banners,.solo-actions,.storyline,.trophy{display:flex;align-items:center;justify-content:center}
+.banners{gap:clamp(18px,2.4vw,36px);margin-bottom:20px}
+.banners .flag{width:clamp(92px,16vh,160px);padding:4px 0 20px;transform:rotate(-6deg)}
+.banners .flag.blue{transform:rotate(6deg)}
+.banners .sigil{height:clamp(66px,11vh,112px)}
+.emblem-vs{color:var(--gold);filter:drop-shadow(0 2px 8px #612d15)}
+#soon .leadtext{max-width:730px;margin:0 auto;font-size:clamp(1rem,1.35vw,1.15rem);line-height:1.55;text-wrap:pretty;text-shadow:0 1px 5px #000}
+.storyline{align-items:stretch;margin:clamp(18px,3.8vh,38px) auto;gap:12px}
+.storyline>div{flex:1;padding:20px clamp(15px,2vw,28px);border:1px solid var(--line);border-radius:14px;background:var(--paper)}
+.storyline svg{height:49px;width:49px;margin:0 auto}.storyline h2{color:#ffdc96;font-size:1.28rem;margin:10px auto 6px;text-transform:none}
+.storyline p{font-size:1rem;line-height:1.5;color:#e1d6d1;text-wrap:pretty}
+.trophy{gap:12px;text-wrap:balance;font-size:1.02rem;line-height:1.48}.trophy strong{color:var(--gold)}.trophy svg{color:var(--gold);width:29px;height:29px}
+.solo-note{color:#c1b6b2;line-height:1.5;font-size:.92rem;margin:12px auto 22px}
+.solo-actions{gap:12px}.solo-actions a{text-decoration:none}.solo-actions a:hover{filter:brightness(1.2)}
+@media(max-width:980px) and (min-width:681px){.orders:has(.profile-box) .now{grid-row:1/4}.orders .quest-link{min-height:42px;padding:4px}.storyline>div{padding:16px 13px}}
+@media(max-width:760px){
+ #lobby .character{display:flex;flex-direction:column;margin:auto}#lobby #hero{width:min(78vw,33vh);margin:auto}#lobby .orb{width:70%;left:15%}#lobby #heroName,#lobby #skins{align-self:center}
+ .storyline{display:grid;gap:9px}.storyline>div{padding:14px;display:grid;grid-template-columns:46px 1fr;gap:3px 13px;text-align:left;align-items:center}
+ .storyline i{grid-row:1/3}.storyline h2{margin:0;font-size:1.1rem}.storyline p{font-size:.94rem;line-height:1.42}
+ .solo-actions{flex-wrap:wrap}.solo-actions>*{width:min(96%,360px)}.trophy{font-size:1rem;text-align:left}.trophy svg{flex-shrink:0}
+ #soon h1{font-size:clamp(1.52rem,7.3vw,2.6rem)}#soon .over{font-size:.7rem;letter-spacing:.07em}
+ .banners .flag{width:91px}.banners .sigil{height:65px}.banners .emblem-vs svg{width:36px;height:36px}
+ #soon .leadtext{font-size:.95rem;line-height:1.45}
+}
+@media(max-width:680px){
+ nav button{min-width:14%;font-size:clamp(.65rem,3vw,.84rem)}nav button[data-tab=soon]{min-width:23%}
+ footer{flex-direction:column-reverse;gap:4px}#saveNote{text-align:center}
+}
+@media(max-width:359px){nav button[data-tab=soon] span{font-size:0}nav button[data-tab=soon] span:after{content:"Битва";font-size:.69rem}}
