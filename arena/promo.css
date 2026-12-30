@@ -44,3 +44,13 @@ body[data-page="streamers"] #bill-arena{margin-bottom:35px}
 #bill-arena .valdor-hint{display:block;color:#bbc6cf;font:400 .9rem/1.5 Inter,Arial,sans-serif;max-width:380px;margin:17px 0 0}
 #bill-arena .play-now{min-width:175px}
 @media(max-width:640px){#bill-arena .island-intro{padding-top:clamp(181px,51vw,265px);padding-bottom:24px}#bill-arena h2{font-size:clamp(28px,8.5vw,47px)}}
+
+#bill-arena .valdor-launch{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;margin-top:21px}
+#bill-arena .valdor-launch a{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;min-height:48px;margin:0;padding:12px 19px;gap:10px;border-radius:8px;font:700 1rem/1.3 Inter,Arial,sans-serif;text-decoration:none}
+#bill-arena .valdor-launch .play-now{min-width:132px}
+#bill-arena .valdor-apk{color:#ffdc98;border:1px solid #d59a4a;background:#201910ea}
+#bill-arena .valdor-apk:hover{color:#fff1ce;border-color:#ffc56f;background:#382916}
+#bill-arena .valdor-launch svg{flex-shrink:0}
+#bill-arena .valdor-hint{margin:11px 0 20px;font-size:.88rem;color:#ffda96}
+#bill-arena .valdor-save{display:block;color:#bbc6cf;font:400 .9rem/1.48 Inter,Arial,sans-serif;max-width:440px;margin:12px 0 0}
+@media(max-width:640px){#bill-arena .valdor-launch a{width:100%;min-height:50px}#bill-arena .valdor-hint{text-align:center}}
