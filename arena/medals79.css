@@ -1,0 +1,74 @@
+#leaders79{--roster60:url("/arena/roster60-3f370bcdd6e5.webp");--guild71:url("/arena/guild71-e482191fbefd.webp");--guild78:url("/arena/guild78-5d7a6197609d.webp")}
+/* Only the game area on the main BILL TIMER PRO landing page. */
+#bill-arena.has-leaders79{display:grid;grid-template-columns: minmax(0,1.02fr) minmax(0,1.2fr);align-items:center}
+#bill-arena.has-leaders79 .island-intro{width:auto;padding-right:clamp(16px,2.1vw,38px)}
+#bill-arena.has-leaders79:before{background:linear-gradient(90deg,#0f1019 27%,#0f1019ec 36%,#0f101990 48%,transparent 80%),linear-gradient(0deg,#0d0e17,transparent 58%)}
+#leaders79{--gold79:#ffcf80;--serif:Georgia,serif;min-width:0;margin:clamp(24px,3.8vw,60px) clamp(22px,3.8vw,60px) clamp(24px,3.8vw,60px) 0;color:#ffefcf;position:relative;background:linear-gradient(115deg,#112938f5,#06101df8 76%);border-radius:14px;border:1px solid #caab6fbb;box-shadow:0 12px 50px #0009,0 0 0 4px #0a1623a3;overflow:hidden;font:500 15px/1.35 Inter,Arial,sans-serif}
+#leaders79 .title79,#leaders79 .foot79{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:16px clamp(14px,1.6vw,27px)}
+#bill-arena #leaders79 h3{display:flex;align-items:center;gap:10px;font:700 clamp(23px,2.1vw,33px)/1.12 Georgia,serif;letter-spacing:-.025em;margin:0;color:#fff4d9}
+#leaders79 h3 svg{color:var(--gold79);width:1.04em;height:1.04em}
+#leaders79 .title79 small{color:#d8e6e9;font-size:14px}
+#leaders79 .stage79{position:relative;width:100%;aspect-ratio:2.06;min-height:145px;background:radial-gradient(ellipse at 50% 70%,#1f4351,#071725 85%);border-block:1px solid #b68b4a73}
+#leaders79 .stage79:empty:before{content:'Загружаем пьедестал…';display:grid;place-items:center;position:absolute;inset:0;color:#c1d5e0;font-size:14px}
+#leaders79 .stage79 .podium77 .p77-wrap .p77-pick{font-size:clamp(11px,2.55cqw,17px)}
+#leaders79 .stage79 .podium77 .p77-wrap .p77-name{gap:4px}
+#leaders79 .stage79 .podium77 .p77-wrap .p77-name b{max-width:76%}
+#leaders79 .stage79 .p77-name svg{transform:none}
+#leaders79 .fallback79{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;text-align:center;padding:0 3%}
+#leaders79 .fallback79 a,#leaders79 .fallback79 span{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:.45em;min-width:0;color:#e3ceb5;text-decoration:none}
+#leaders79 .fallback79 b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+#leaders79 .fallback79 i{font:700 29px/1.2 Georgia,serif;color:#c6def2}
+#leaders79 .fallback79 :nth-child(2) i{font-size:38px;color:#ffd782}
+#leaders79 .fallback79 :nth-child(3) i{color:#ecad84}
+#leaders79 .marks79{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));position:relative;padding:13px 3.65% 12px;background:linear-gradient(0deg,#142c3961,#0a1724)}
+#leaders79 .marks79 a{color:#fff2d6;display:grid;justify-items:center;gap:3px;letter-spacing:0;text-decoration:none;min-width:0}
+#leaders79 .marks79 a:hover b,#leaders79 .fallback79 a:hover b{color:#ffd47c;text-decoration:underline;text-underline-offset:3px}
+#leaders79 .marks79 a b{font-size:clamp(14px,1.18vw,17px);font-variant-numeric:tabular-nums}
+#leaders79 .marks79 small{font-size:14px;color:#bacee0}
+#leaders79 .marks79 :nth-child(2) b{color:#ffd581}
+#leaders79 .marks79>span{display:grid;place-items:center;color:#8da1aa}
+#leaders79 .foot79{border-top:1px solid #aec5c621;min-height:60px;font-size:14px;background:#0d1925cc}
+#leaders79 .foot79 a{color:#ffdc98;text-decoration:underline;text-underline-offset:.25em;font-weight:650;line-height:1.55}
+#leaders79 .foot79 a:hover{color:#fff2cd}
+#leaders79 .numbers79{display:flex;gap:6px 18px;flex-wrap:wrap;min-width:0;align-items:center;color:#d4e3ec}
+#leaders79 .numbers79 strong{color:white;font-variant-numeric:tabular-nums}
+#leaders79 .numbers79 .online79{display:flex;align-items:center;gap:5px}
+#leaders79 .numbers79 .online79:before{content:'';height:7px;width:7px;border-radius:50%;background:#82e8be;box-shadow:0 0 12px #4cd69c9c;margin-right:2px}
+#leaders79 .numbers79 .online79 strong{color:#9df4d4}
+#leaders79 .numbers79 .quiet79{color:#ffdc98}
+#leaders79 .numbers79 .again79{min-height:34px;padding:3px 8px;border:1px solid #bba06a;border-radius:5px;cursor:pointer;background:#192d3c;color:#ffe2a3;font:inherit}
+@media(min-width:861px) and (max-width:1120px){
+ #bill-arena.has-leaders79{grid-template-columns:minmax(0,1.03fr) minmax(0,1.06fr)}
+ #bill-arena.has-leaders79 .island-intro{padding-left:24px;padding-right:12px}
+ #bill-arena.has-leaders79 h2{font-size:3.85vw}
+ #bill-arena.has-leaders79 .valdor-launch a{padding-inline:13px}
+ #leaders79{margin-right:20px}
+ #leaders79 .title79,#leaders79 .foot79{padding:14px}
+}
+@media(max-width:860px){
+ #bill-arena.has-leaders79{display:flex;flex-direction:column;align-items:stretch}
+ #bill-arena.has-leaders79 .island-intro{width:100%;padding:clamp(160px,42vw,255px) 20px 0}
+ #bill-arena.has-leaders79 .island{width:100%;height:clamp(184px,48vw,306px);inset:0 0 auto;object-position:50% 43%}
+ #bill-arena.has-leaders79:before{height:clamp(184px,48vw,306px);background:linear-gradient(0deg,#0f111c 0%,#0f111cab 27%,transparent 60%)}
+ #leaders79{margin:23px 15px 20px}
+ #leaders79 .stage79{aspect-ratio:2}
+ #leaders79 .marks79 small{font-size:13px}
+ #leaders79 .title79,#leaders79 .foot79{padding:13px 14px}
+}
+@media(max-width:520px){
+ #leaders79{margin-inline:9px}
+ #leaders79 .stage79{aspect-ratio:1.83}
+ #leaders79 .title79 small{font-size:13px}
+ #leaders79 .numbers79{justify-content:space-between;flex:1}
+ #leaders79 .foot79 a{width:100%;display:flex;min-height:40px;align-items:center;justify-content:center;border:1px solid #a68a56;border-radius:6px;text-decoration:none}
+ #leaders79 .marks79{padding:9px 3.65%}
+ #leaders79 .marks79 small{font-size:12px}
+ #leaders79 .foot79{gap:10px}
+ #leaders79 .title79{gap:6px 15px}
+}
+@media(max-width:363px){
+ #leaders79 .title79 small{display:none}
+ #leaders79 .marks79 a b{font-size:12px}
+ #leaders79 .marks79 small{font-size:11px}
+}
+#leaders79 .marks79[hidden]{display:none}
