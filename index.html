@@ -58,16 +58,28 @@
   #steel-front a{display:flex}
   #steel-front small{text-align:center;font-size:12px}
 }
-#steel-front .steel-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:22px}
-#steel-front .steel-links a{margin:0;padding:12px 19px;font-size:16px;flex:0 1 auto;min-height:48px;white-space:nowrap;line-height:1.2}
-#steel-front .steel-pc{color:#ffd58b;border:1px solid #ad8b54;background:#29251f}
-#steel-front .steel-links svg{flex-shrink:0}
 #steel-front .steel-info{width:46%}
+#steel-front .steel-links{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:385px;margin-top:22px}
+#steel-front .steel-links a{margin:0;gap:8px;padding:12px 8px;font-size:15px;line-height:1.2;min-height:45px;white-space:nowrap;box-sizing:border-box}
+#steel-front .steel-links a:first-child{grid-column:span 2;font-size:17px}
+#steel-front .steel-links a[download]{color:#ffda90;border:1px solid #ad8b54;background:#29251f}
+#steel-front .steel-links a[download]:hover{border-color:#ffd185;background:#433626}
+#steel-front .steel-links svg{flex-shrink:0}
 @media(min-width:821px) and (max-width:1075px){
- #steel-front .steel-links a{font-size:14px;padding:10px 12px;gap:7px;min-height:43px}
+ #steel-front .steel-links a[download]{font-size:13px;padding:10px 4px;gap:6px}
  #steel-front .steel-info{padding:24px;width:47%}
 }
-@media(max-width:820px){#steel-front .steel-info{width:100%}#steel-front .steel-links{gap:7px;margin-top:18px}#steel-front .steel-links a{font-size:14px;padding:10px 14px;min-height:44px;gap:8px;flex:1 1 auto}}
+@media(max-width:820px){
+ #steel-front .steel-info{width:100%}
+ #steel-front .steel-links{gap:7px;margin-top:18px;max-width:490px}
+}
+@media(max-width:500px){
+ #steel-front .steel-links a[download]{font-size:14px;padding:10px 3px;gap:6px}
+}
+@media(max-width:359px){
+ #steel-front .steel-links a[download]{font-size:12px;gap:4px}
+ #steel-front .steel-links a[download] svg{width:16px}
+}
 </style>
 </head>
 <body id="top" data-page="home">
@@ -93,16 +105,17 @@
 <div class="picker"><button class="see" data-preview="0"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4L20 12 7 20Z"/></svg><b>НОВЫЙ ГОД LIVE</b></button><button id="previous" aria-label="Предыдущая тема"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="next" aria-label="Следующая тема"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div><div class="content page-content"><section id="games" aria-labelledby="games-title">
   <h2 id="games-title">Игры</h2>
   <article id="steel-front" aria-labelledby="steel-title">
-    <img src="steel/hangar.webp" alt="Т-34-85 в ангаре танкового тренажёра" width="1584" height="832" loading="lazy" decoding="async">
+    <img src="steel/hangar.webp" alt="Т-34-85 в ангаре игры «Стальной фронт»" width="1584" height="832" loading="lazy" decoding="async">
     <div class="steel-info">
       <div class="steel-version">STEEL FRONT • 0.4.0</div>
       <h3 id="steel-title">Стальной <span>фронт</span></h3>
       <p>Бои 15 на 15 с ботами на карте «Долина». Выбери Т-34-85, Tiger I или M4 Sherman, обнаруживай противников и удерживай точку А.</p>
       <div class="steel-links">
-        <a href="steel/?v=0.4.0" aria-label="Играть в Стальной фронт в браузере"><svg viewBox="0 0 18 18" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 1 17 9 3 17Z"/></svg>Играть</a>
-        <a class="steel-pc" href="steel/Steel_Front_Setup_0_4_0.exe" download="Steel_Front_Setup_0_4_0.exe"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать для ПК</a>
+        <a href="steel/?v=0.4.0" aria-label="Играть в Стальной фронт в браузере"><svg viewBox="0 0 18 18" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 1 17 9 3 17Z"/></svg>Играть в браузере</a>
+        <a class="steel-pc" aria-label="Скачать для ПК, Windows x64" href="steel/Steel_Front_Setup_0_4_0.exe" download="Steel_Front_Setup_0_4_0.exe"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Windows x64</a>
+        <a class="steel-apk" href="steel/Steel_Front_0_4_0.apk" download="Steel_Front_0_4_0.apk" aria-label="Скачать APK для телефона с Android"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="1.5" width="14" height="21" rx="3"/><path d="M12 5v9m-3-3 3 3 3-3M11 19h2"/></svg>Android APK</a>
       </div>
-      <small>Браузер с WebGL 2 · Установщик для Windows x64<br>Игра на ПК работает без интернета.</small>
+      <small>Скачай и играй без интернета на ПК или телефоне.<br>Для Android 8.0 и выше нужен WebGL 2.</small>
     </div>
   </article>
 </section>
